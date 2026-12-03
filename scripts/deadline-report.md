@@ -10,7 +10,8 @@
   - **issre**: notification 07-09와 AoE를 추가 확인해 함께 반영했다.
   - **sac 2027 paper**: `2026-10-17T04:59Z`(EST)였는데, DB는 timezone 로컬 시각을 Z로 저장하는 규칙이라 10-17 04:59 EST로 표시되고 있었다 → `2026-10-16T23:59:00Z`로 정정.
   - 결정 사항: rss는 12-04(Stage 1)를 paper로 유지한다 (실질 제출 마감). chi resubmission은 행을 추가하지 않는다. siggraph는 paper만 넣었다 (timezone 미표기라 `T00:00:00Z`, tz null).
-  - ⚠️ **Supabase 프로젝트 DNS NXDOMAIN (일시정지 추정)으로 `pnpm seed` 실패.** DB와 `public/data` 반영은 대기 중이다. 복구 후 seed를 실행하고, Supabase에 남은 fast 2028 `main` 행을 삭제해야 한다 (upsert는 삭제하지 않음).
+  - Supabase가 일시정지돼 처음엔 seed가 실패했다. 사용자가 복구한 뒤 seed와 `public/data` 재생성을 마쳤다 (9c22134). Supabase에 남아 있던 fast 2028 `main` 행은 삭제했다.
+  - 미처리: 예전 cycle 개편 때 남은 Supabase 고아 행 7개(ipsn 2026 main, ubicomp 2026 R3/R4, ics/iclp/sgp/icsoc 2026 main)는 사용자 확인 대기. JSON에 없는 행들이다.
 - 정책: 공식 원문으로 읽은 값만 확정한다. 2차 출처만 있거나 차단된 경우, tentative인 경우, 페이지 간 충돌이 있는 경우는 HOLD. timezone 미표기를 AoE로 가정하지 않는다.
 - 판정 시 DB 원값과 직접 대조했다. 예: SAC paper `2026-10-17T04:59Z`는 10-16 23:59 EST와 같아서 수정 대상이 아니다.
 - 직접 재확인: CCGrid 2027 연장(11-23 공지: abstract 12-01, paper 12-08 AoE), ICSME 2027 날짜(02-19/02-26/05-25, 23:59 AoE). 두 페이지 모두 공식 원문에서 다시 확인했다.
