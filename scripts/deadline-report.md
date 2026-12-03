@@ -1,6 +1,137 @@
 # Deadline Check Report
 <!-- /deadline-check 스킬 자동 관리 -->
 
+## 2026-12-03 Phase 1–7 전수 조사
+
+- 범위: 등록 209개 학회 전부. 42개 그룹(Sonnet 조사 에이전트)이 DB 최신 회차를 검증하고 다음 회차 CFP를 조사했다. 공식 사이트를 우선했다.
+- 기준선: 2026-11-12 반영분.
+- **2026-12-03 반영 (seed JSON)**: 사용자 확인 후 아래 ⚠️/➕ 항목과 website_url 7개를 반영했다. deadlines.json은 439 → 440행 (fast 2028 main → spring/fall). 반영 전에 고칠 값을 공식 페이지에서 따로 다시 뽑아 교차검증했다.
+  - 교차검증 결과 **eurosys는 제외**: 홈페이지 헤더는 04-19~22, 본문은 "April 19 to 23"으로 공식 페이지끼리 충돌해 HOLD로 옮겼다 (DB 04-23 유지).
+  - **issre**: notification 07-09와 AoE를 추가 확인해 함께 반영했다.
+  - **sac 2027 paper**: `2026-10-17T04:59Z`(EST)였는데, DB는 timezone 로컬 시각을 Z로 저장하는 규칙이라 10-17 04:59 EST로 표시되고 있었다 → `2026-10-16T23:59:00Z`로 정정.
+  - 결정 사항: rss는 12-04(Stage 1)를 paper로 유지한다 (실질 제출 마감). chi resubmission은 행을 추가하지 않는다. siggraph는 paper만 넣었다 (timezone 미표기라 `T00:00:00Z`, tz null).
+  - ⚠️ **Supabase 프로젝트 DNS NXDOMAIN (일시정지 추정)으로 `pnpm seed` 실패.** DB와 `public/data` 반영은 대기 중이다. 복구 후 seed를 실행하고, Supabase에 남은 fast 2028 `main` 행을 삭제해야 한다 (upsert는 삭제하지 않음).
+- 정책: 공식 원문으로 읽은 값만 확정한다. 2차 출처만 있거나 차단된 경우, tentative인 경우, 페이지 간 충돌이 있는 경우는 HOLD. timezone 미표기를 AoE로 가정하지 않는다.
+- 판정 시 DB 원값과 직접 대조했다. 예: SAC paper `2026-10-17T04:59Z`는 10-16 23:59 EST와 같아서 수정 대상이 아니다.
+- 직접 재확인: CCGrid 2027 연장(11-23 공지: abstract 12-01, paper 12-08 AoE), ICSME 2027 날짜(02-19/02-26/05-25, 23:59 AoE). 두 페이지 모두 공식 원문에서 다시 확인했다.
+- 한계: p4g1 그룹은 웹 검색 한도가 소진돼 ICLP 공식 페이지와 icip/iclr/icml/icmr의 2028 조사가 불완전하다. sc 2027은 결과 파일에 `updated`로 적혀 있지만 에이전트가 `ok`로 정정했다.
+- 원본 조사 결과·출처: [1](research-2026-12-03-phase1.md), [2](research-2026-12-03-phase2.md), [3](research-2026-12-03-phase3.md), [4](research-2026-12-03-phase4.md), [5](research-2026-12-03-phase5.md), [6](research-2026-12-03-phase6.md), [7](research-2026-12-03-phase7.md).
+
+### 요약
+
+- **다음 회차 CFP 공식 발표: 0개.** 209개 모두 다음 연도 마감 미공개다. 일정·장소만 공개된 곳(ismar 2027, icip 2028 등)은 HOLD로 분류했다.
+- 대부분의 현재 회차는 DB와 일치한다 (✅ OK).
+- 아래 수정·보완 항목만 반영하면 된다.
+
+### 임박 마감 (14일 이내, ~2026-12-17)
+
+| 학회 | 마감 | 판정 |
+|------|------|------|
+| CC 2027 | paper 12-03 AoE | 유지 (updated 표기). 단 abstract 행 삭제 권장 (아래) |
+| PODS 2027 round2 | abstract 12-03 / paper 12-10 AoE | 유지 |
+| CoNEXT 2027 dec | paper 12-04 AoE | 유지 |
+| Middleware 2027 winter | paper 12-04 | 유지 (timezone 미표기) |
+| MobiSys 2027 | paper 12-04 AoE | 유지 |
+| PAKDD 2027 | paper 12-04 AoE | 유지 (11-20에서 연장된 값) |
+| RSS 2027 | 12-04 AoE (Stage 1 extended abstract) | 유지. 구조 결정은 아래 ❓ 참고 |
+| ICS 2027 | paper 12-07 AoE | 유지 |
+| ICAPS 2027 | abstract 12-07 / paper 12-14 AoE | 유지 |
+| **CCGrid 2027** | **abstract 12-01 / paper 12-08 AoE** | **⚠️ 연장 반영 필요** (DB: 11-24 / 12-01) |
+| OSDI 2027 | paper 12-08 17:59 EST | 유지 (hard deadline) |
+| AsiaCCS 2027 cycle2 | paper 12-11 AoE | 유지 |
+| ISPASS 2027 | abstract 12-11 / paper 12-18 AoE | 유지 |
+| SEC 2027 | paper 12-15 AoE | 유지 |
+
+### ⚠️ DB 수정 필요 (공식 확인, 5개 + sac 표기 정정)
+
+| 학회 | 현재 DB | 공식 값 | 출처 |
+|------|--------|--------|------|
+| ccgrid 2027 | abs 11-24, paper 12-01 | **abs 12-01, paper 12-08** AoE (연장) | hpcclab.org/ccgrid27 |
+| icsme 2027 | abs 없음, paper 03-05, notif 05-28 | **abs 02-19, paper 02-26, notif 05-25** 23:59 AoE (early decision 04-26) | conf.researchr.org/track/icsme-2027/icsme-2027-papers |
+| its 2027 | paper 01-10, notif 03-08 | **paper 01-15, notif 03-05**, 23:59 PT | its2027.iis-international.org |
+| cc 2027 | abs 12-01 | **abstract 별도 마감 없음 → null** (paper 12-03 유지) | conf.researchr.org/track/CC-2027 |
+| sp 2027 | 05-17~05-19 | **05-17~05-20** (Le Centre Sheraton Montreal) | sp2027.ieee-security.org/cfpapers.html |
+
+### ➕ 마감 보완 (DB null → 공식 값, 11개)
+
+| 학회 | 공식 값 | tz | 출처 |
+|------|--------|-----|------|
+| ase 2027 | abstract **03-04** 신규 (paper 03-10 기존) | AoE | conf.researchr.org/track/ase-2027 |
+| ccc 2027 | paper **02-05**, notif **04-30** | 23:59 AoE | computationalcomplexity.org/Archive/2027/cfp.html |
+| icdcs 2027 | abs **01-06**, paper **01-13**, notif **04-18** | AoE (no extensions) | icdcs2027.icdcs.org/calls/call-for-research-papers/ |
+| fast 2028 | spring paper **2027-03-16** (notif 06-03) / fall paper **2027-09-07** (notif 12-07), 2 cycle | 23:59 AoE | usenix.org/conference/fast28/call-for-papers |
+| icip 2027 | paper **03-31**, notif **08-06** | 23:59 AoE | 2027.ieeeicip.org/important-dates/ |
+| icml 2027 | abs **01-14**, paper **01-22**, notif **05-03** | 23:59 AoE | icml.cc/Conferences/2027/CallForPapers |
+| kr 2027 | abs **04-23**, paper **04-28**, notif **06-30** | AoE (시각 미표기) | kr.org/KR2027/dates.html |
+| models 2027 | abs **03-12**, paper **03-19**, notif **06-11** | 23:59 AoE | conf.researchr.org/track/models-2027 |
+| podc 2027 | abs **02-02**, paper **02-08** (notif TBD) | 23:59 AoE | podc.org/podc2027/call-for-papers/ |
+| issre 2027 | abs **04-09**, paper **04-16**, notif **07-09** | AoE (UTC-12h) | conf.researchr.org/track/issre-2027/issre-2027-papers |
+| siggraph 2027 | form 01-21, paper **01-28** (upload 01-29) | 미표기 (2026은 22:00 UTC) | s2027.siggraph.org/submit-to-siggraph/ |
+
+- siggraph: 01-21 "submission form & conflicts"를 abstract로 볼지는 해석 문제다. paper만 넣는 것을 권장한다.
+
+### ⏸ 보류 (HOLD)
+
+| 학회 | 사유 |
+|------|------|
+| eurosys 2027 | 종료일이 홈페이지 헤더 04-19~22 vs 본문 "April 19 to 23"으로 충돌. DB 04-23 유지 |
+| icpr 2027 | notif 공식 잠정값이 05-31 → 06-14로 다시 바뀜 ("tentative"). DB는 05-31 |
+| pg 2026 | notif 08-04 → 07-31 변경 흔적이 있지만 취소선 HTML이 깨져 확인 불가 (지난 회차) |
+| performance 2026 | 공식 paper 05-22 (04-24에서 연장) vs DB 05-31. 지난 회차라 기록만 |
+| lctes 2026 | 같은 페이지의 사이드바(03-13/03-20, DB와 일치)와 본문(03-06/03-13)이 충돌. 지난 회차 |
+| avss 2026 | 2라운드 구조: Round 1 02-28 누락. 지난 회차라 기록만 |
+| ismar 2027 | 2027-10-11~15 Kobe 공식이지만 마감 TBA. 행사-only 행 후보 |
+| icip 2028 | 2028-11-27~12-02 Singapore (2027과 같은 도시, 재확인 필요) |
+| crypto 2027 | 공식 페이지가 생겼지만 날짜·장소 TBD |
+| emnlp 2027 | "11월 초 잠정, 멕시코/중미"만 있음 |
+| iccv 2027 | 마감 미공개. 일정이 10/3–7(Dates)과 10/2–8(Venue)로 충돌, DB 10/2–8 유지 |
+| infocom 2027 | 공식 페이지 차단(418). 2차 출처는 07-17/07-24로 DB(07-24/07-31)와 다름. 지난 마감 |
+| noms 2027 | 공식 페이지 차단(418). 2차 출처 11-09 vs DB 11-30(11-11 조사에서 연장 확인). DB 유지 |
+| secon 2027 | 공식 페이지 차단(418), 2차 출처만 DB와 일치 |
+| soda 2027, sdm 2026 | siam.org 403. 2차 출처만 DB와 일치 |
+| ijcar 2026, iclp 2026 | 공식 페이지 rate-limit/타임아웃, 2차 출처만. iclp는 1월 "Deadline Extension" 공지 내용 미확인 |
+| corl 2026 | abstract 05-25는 2차 출처만 (지난 회차) |
+| ecai 2028 / ismb 2028 / iros 2028 / usenix-security 2028 | DB의 먼 회차 일정(Helsinki / Calgary / Sydney / Seattle)을 공식으로 확인 못 함. 2027 행은 DB에 이미 있음 |
+| sigcomm 2027 | paper 02-02는 2차 출처만. 2026에는 abstract가 따로 있었음 |
+
+### ❓ 사용자 결정 필요
+
+1. **rss 2027**: DB의 paper 12-04는 사실 **Stage 1 extended abstract** 마감이다. Final paper는 2027-04-16. 12-04를 abstract로, 04-16을 paper로 옮길지 결정이 필요하다. 옮기면 "다가오는 마감"이 04-16으로 바뀐다.
+2. **chi 2027**: resubmission 마감 12-03이 따로 있다. 별도 행이 필요한지.
+3. **fast 2028**: spring/fall 2 cycle로 행을 두 개 만들지.
+
+### ❌ 다음 회차 미발표
+
+209개 전부. 참고할 만한 공식/준공식 정보:
+- ICSE 2029 Tokyo
+- CHI 2028 Cape Town
+- ETAPS 2028 (2028-04-02~07, Karlsruhe)
+- MICCAI 2029 Abu Dhabi
+- RAID 2027 Chicago
+- PACT 2027 Tokyo
+- ISSTA 2028 Shanghai (검색 스니펫)
+- SoCG 2028 Vienna (검색 스니펫)
+
+### 🔗 website_url 업데이트 대상
+
+규칙상 교체 대상은 "현재 회차 마감 지남 + 다음 회차 CFP 발표"인데, 이번엔 해당 0건이다. 다만 현재 회차인데 URL이 **지난 연도 페이지**를 가리키는 곳이 있어 정정을 권장한다.
+
+| 학회 | 현재 URL | → 새 URL | 사유 |
+|------|----------|----------|------|
+| icml | https://icml.cc/Conferences/2026/CallForPapers | https://icml.cc/Conferences/2027/CallForPapers | DB 최신=2027, 2027 CFP 공개 |
+| ccc | https://computationalcomplexity.org/Archive/2026/cfp.html | https://computationalcomplexity.org/Archive/2027/cfp.html | DB 최신=2027, 2027 CFP 공개 |
+| issre | https://cyprusconferences.org/issre2026/ | https://conf.researchr.org/track/issre-2027/issre-2027-papers | DB 최신=2027, 2027 CFP 공개 |
+| ismar | https://www.ieeeismar.net/2026/ | https://www.ieeeismar.net/2027/ | 2026 종료, 2027 공식 페이지 (마감 TBA) |
+| recsys | https://recsys.acm.org/recsys26/call/ | https://recsys.acm.org/recsys27/ | DB 최신=2027 (CFP 미공개) |
+| hipeac | https://www.hipeac.net/news/7094/hipeac-2026-call-papers/ | https://www.hipeac.net/2027/ | DB 최신=2027 (CFP 미공개) |
+| siggraph-asia | https://asia.siggraph.org/2026/submissions/technical-papers/ | https://asia.siggraph.org/2027/ | DB 최신=2027 (CFP 미공개) |
+
+*conferences.json 업데이트: 위 학회들의 website_url 교체 후 `npx pnpm seed`*
+
+*deadlines.json 업데이트: ⚠️/➕ 항목 수정 후 `npx pnpm seed`*
+
+---
+
 ## 2026-11-11 Phase 1–7 전수 조사
 
 - 범위: 등록 209개 학회 전부. 42개 그룹(opus 조사 에이전트)이 DB 최신 회차 검증 + 다음 회차 CFP를 공식 사이트 우선으로 조사했고, 판정은 별도로 수행했다.

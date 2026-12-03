@@ -112,14 +112,14 @@
     "conference_slug": "ase",
     "year": 2027,
     "cycle": "main",
-    "abstract_deadline": null,
+    "abstract_deadline": "2027-03-04T23:59:00Z",
     "paper_deadline": "2027-03-10T23:59:00Z",
     "notification_date": "2027-06-10T00:00:00Z",
     "conference_start": "2027-10-24",
     "conference_end": "2027-10-28",
     "venue": "El Paso, TX, USA",
     "timezone": "AoE",
-    "updated_at": "2026-11-23"
+    "updated_at": "2026-12-03"
   },
   {
     "conference_slug": "asplos",
@@ -1069,13 +1069,13 @@
     "year": 2027,
     "cycle": "main",
     "abstract_deadline": null,
-    "paper_deadline": null,
-    "notification_date": null,
+    "paper_deadline": "2027-03-31T23:59:00Z",
+    "notification_date": "2027-08-06T00:00:00Z",
     "conference_start": "2027-11-29",
     "conference_end": "2027-12-03",
     "venue": "Singapore",
-    "timezone": null,
-    "updated_at": "2026-06-25"
+    "timezone": "AoE",
+    "updated_at": "2026-12-03"
   },
   {
     "conference_slug": "iclr",
@@ -1105,14 +1105,14 @@
     "conference_slug": "icml",
     "year": 2027,
     "cycle": "main",
-    "abstract_deadline": null,
-    "paper_deadline": null,
-    "notification_date": null,
+    "abstract_deadline": "2027-01-14T23:59:00Z",
+    "paper_deadline": "2027-01-22T23:59:00Z",
+    "notification_date": "2027-05-03T00:00:00Z",
     "conference_start": "2027-07-31",
     "conference_end": "2027-08-06",
     "venue": "Rio de Janeiro, Brazil",
-    "timezone": null,
-    "updated_at": "2026-11-12"
+    "timezone": "AoE",
+    "updated_at": "2026-12-03"
   },
   {
     "conference_slug": "icnp",
@@ -1737,14 +1737,14 @@
     "conference_slug": "models",
     "year": 2027,
     "cycle": "main",
-    "abstract_deadline": null,
-    "paper_deadline": null,
-    "notification_date": null,
+    "abstract_deadline": "2027-03-12T23:59:00Z",
+    "paper_deadline": "2027-03-19T23:59:00Z",
+    "notification_date": "2027-06-11T00:00:00Z",
     "conference_start": "2027-09-26",
     "conference_end": "2027-10-01",
     "venue": "Budapest, Hungary",
-    "timezone": null,
-    "updated_at": "2026-11-12"
+    "timezone": "AoE",
+    "updated_at": "2026-12-03"
   },
   {
     "conference_slug": "msr",
@@ -2673,14 +2673,14 @@
     "conference_slug": "kr",
     "year": 2027,
     "cycle": "main",
-    "abstract_deadline": null,
-    "paper_deadline": null,
-    "notification_date": null,
+    "abstract_deadline": "2027-04-23T23:59:00Z",
+    "paper_deadline": "2027-04-28T23:59:00Z",
+    "notification_date": "2027-06-30T00:00:00Z",
     "conference_start": "2027-09-21",
     "conference_end": "2027-09-24",
     "venue": "Buenos Aires, Argentina",
-    "timezone": null,
-    "updated_at": "2026-11-12"
+    "timezone": "AoE",
+    "updated_at": "2026-12-03"
   },
   {
     "conference_slug": "percom",
@@ -2788,14 +2788,14 @@
     "conference_slug": "cc",
     "year": 2027,
     "cycle": "main",
-    "abstract_deadline": "2026-12-01T23:59:00Z",
+    "abstract_deadline": null,
     "paper_deadline": "2026-12-03T23:59:00Z",
     "notification_date": "2027-01-20T00:00:00Z",
     "conference_start": "2027-03-20",
     "conference_end": "2027-03-21",
     "venue": "Salt Lake City, UT, USA",
     "timezone": "AoE",
-    "updated_at": "2026-11-23"
+    "updated_at": "2026-12-03"
   },
   {
     "conference_slug": "codes-isss",
@@ -3094,14 +3094,14 @@
     "conference_slug": "ccgrid",
     "year": 2027,
     "cycle": "main",
-    "abstract_deadline": "2026-11-24T23:59:00Z",
-    "paper_deadline": "2026-12-01T23:59:00Z",
+    "abstract_deadline": "2026-12-01T23:59:00Z",
+    "paper_deadline": "2026-12-08T23:59:00Z",
     "notification_date": "2027-02-01T00:00:00Z",
     "conference_start": "2027-05-24",
     "conference_end": "2027-05-27",
     "venue": "Dallas-Fort Worth, TX, USA",
     "timezone": "AoE",
-    "updated_at": "2026-07-25"
+    "updated_at": "2026-12-03"
   },
   {
     "conference_slug": "cloud",
@@ -3392,13 +3392,13 @@
     "year": 2027,
     "cycle": "main",
     "abstract_deadline": null,
-    "paper_deadline": "2026-10-17T04:59:00Z",
+    "paper_deadline": "2026-10-16T23:59:00Z",
     "notification_date": "2026-11-20T00:00:00Z",
     "conference_start": "2027-04-05",
     "conference_end": "2027-04-09",
     "venue": "Gwangju, South Korea",
     "timezone": "EST",
-    "updated_at": "2026-11-12"
+    "updated_at": "2026-12-03"
   },
   {
     "conference_slug": "sas",
@@ -4170,10 +4170,10 @@
     "paper_deadline": "2026-06-11T23:59:59Z",
     "notification_date": "2026-09-11T00:00:00Z",
     "conference_start": "2027-05-17",
-    "conference_end": "2027-05-19",
+    "conference_end": "2027-05-20",
     "venue": "Montreal, Canada",
     "timezone": "AoE",
-    "updated_at": "2026-09-09"
+    "updated_at": "2026-12-03"
   },
   {
     "conference_slug": "sp",
@@ -4183,10 +4183,10 @@
     "paper_deadline": "2026-11-17T23:59:59Z",
     "notification_date": "2027-03-05T00:00:00Z",
     "conference_start": "2027-05-17",
-    "conference_end": "2027-05-19",
+    "conference_end": "2027-05-20",
     "venue": "Montreal, Canada",
     "timezone": "AoE",
-    "updated_at": "2026-09-09"
+    "updated_at": "2026-12-03"
   },
   {
     "conference_slug": "tacas",
@@ -4894,14 +4894,14 @@
     "conference_slug": "icsme",
     "year": 2027,
     "cycle": "main",
-    "abstract_deadline": null,
-    "paper_deadline": "2027-03-05T23:59:00Z",
-    "notification_date": "2027-05-28T00:00:00Z",
+    "abstract_deadline": "2027-02-19T23:59:00Z",
+    "paper_deadline": "2027-02-26T23:59:00Z",
+    "notification_date": "2027-05-25T00:00:00Z",
     "conference_start": "2027-09-07",
     "conference_end": "2027-09-11",
     "venue": "Toronto, Canada",
     "timezone": "AoE",
-    "updated_at": "2026-09-09"
+    "updated_at": "2026-12-03"
   },
   {
     "conference_slug": "issta",
@@ -5103,13 +5103,13 @@
     "year": 2027,
     "cycle": "main",
     "abstract_deadline": null,
-    "paper_deadline": null,
-    "notification_date": null,
+    "paper_deadline": "2027-02-05T23:59:00Z",
+    "notification_date": "2027-04-30T00:00:00Z",
     "conference_start": "2027-07-19",
     "conference_end": "2027-07-22",
     "venue": "Seattle, WA, USA",
-    "timezone": null,
-    "updated_at": "2026-09-09"
+    "timezone": "AoE",
+    "updated_at": "2026-12-03"
   },
   {
     "conference_slug": "ccs",
@@ -5218,15 +5218,28 @@
   {
     "conference_slug": "fast",
     "year": 2028,
-    "cycle": "main",
+    "cycle": "fall",
     "abstract_deadline": null,
-    "paper_deadline": null,
-    "notification_date": null,
+    "paper_deadline": "2027-09-07T23:59:00Z",
+    "notification_date": "2027-12-07T00:00:00Z",
     "conference_start": "2028-02-28",
     "conference_end": "2028-03-01",
     "venue": "Seattle, WA, USA",
-    "timezone": null,
-    "updated_at": "2026-09-28"
+    "timezone": "AoE",
+    "updated_at": "2026-12-03"
+  },
+  {
+    "conference_slug": "fast",
+    "year": 2028,
+    "cycle": "spring",
+    "abstract_deadline": null,
+    "paper_deadline": "2027-03-16T23:59:00Z",
+    "notification_date": "2027-06-03T00:00:00Z",
+    "conference_start": "2028-02-28",
+    "conference_end": "2028-03-01",
+    "venue": "Seattle, WA, USA",
+    "timezone": "AoE",
+    "updated_at": "2026-12-03"
   },
   {
     "conference_slug": "gecco",
@@ -5271,14 +5284,14 @@
     "conference_slug": "icdcs",
     "year": 2027,
     "cycle": "main",
-    "abstract_deadline": null,
-    "paper_deadline": null,
-    "notification_date": null,
+    "abstract_deadline": "2027-01-06T23:59:00Z",
+    "paper_deadline": "2027-01-13T23:59:00Z",
+    "notification_date": "2027-04-18T00:00:00Z",
     "conference_start": "2027-07-05",
     "conference_end": "2027-07-08",
     "venue": "Melbourne, Australia",
     "timezone": "AoE",
-    "updated_at": "2026-09-28"
+    "updated_at": "2026-12-03"
   },
   {
     "conference_slug": "icdm",
@@ -5323,27 +5336,27 @@
     "conference_slug": "issre",
     "year": 2027,
     "cycle": "main",
-    "abstract_deadline": null,
-    "paper_deadline": null,
-    "notification_date": null,
+    "abstract_deadline": "2027-04-09T23:59:00Z",
+    "paper_deadline": "2027-04-16T23:59:00Z",
+    "notification_date": "2027-07-09T00:00:00Z",
     "conference_start": "2027-10-19",
     "conference_end": "2027-10-22",
     "venue": "Taipa, Macao SAR China",
-    "timezone": null,
-    "updated_at": "2026-09-28"
+    "timezone": "AoE",
+    "updated_at": "2026-12-03"
   },
   {
     "conference_slug": "its",
     "year": 2027,
     "cycle": "main",
     "abstract_deadline": null,
-    "paper_deadline": "2027-01-10T23:59:00Z",
-    "notification_date": "2027-03-08T00:00:00Z",
+    "paper_deadline": "2027-01-15T23:59:00Z",
+    "notification_date": "2027-03-05T00:00:00Z",
     "conference_start": "2027-06-16",
     "conference_end": "2027-06-18",
     "venue": "Rome, Italy",
     "timezone": "PT",
-    "updated_at": "2026-11-12"
+    "updated_at": "2026-12-03"
   },
   {
     "conference_slug": "lics",
@@ -5440,14 +5453,14 @@
     "conference_slug": "podc",
     "year": 2027,
     "cycle": "main",
-    "abstract_deadline": null,
-    "paper_deadline": null,
+    "abstract_deadline": "2027-02-02T23:59:00Z",
+    "paper_deadline": "2027-02-08T23:59:00Z",
     "notification_date": null,
     "conference_start": "2027-06-21",
     "conference_end": "2027-06-25",
     "venue": "Reykjavik, Iceland",
-    "timezone": null,
-    "updated_at": "2026-09-28"
+    "timezone": "AoE",
+    "updated_at": "2026-12-03"
   },
   {
     "conference_slug": "re",
@@ -5532,13 +5545,13 @@
     "year": 2027,
     "cycle": "main",
     "abstract_deadline": null,
-    "paper_deadline": null,
+    "paper_deadline": "2027-01-28T00:00:00Z",
     "notification_date": null,
     "conference_start": "2027-08-08",
     "conference_end": "2027-08-12",
     "venue": "Anaheim, CA, USA",
     "timezone": null,
-    "updated_at": "2026-09-28"
+    "updated_at": "2026-12-03"
   },
   {
     "conference_slug": "socg",

@@ -17,7 +17,7 @@
     "field": "AI/ML",
     "sub_field": "Machine Learning",
     "dblp_key": "conf/icml",
-    "website_url": "https://icml.cc/Conferences/2026/CallForPapers"
+    "website_url": "https://icml.cc/Conferences/2027/CallForPapers"
   },
   {
     "slug": "iclr",
@@ -127,7 +127,7 @@
     "field": "AI/ML",
     "sub_field": "Recommender Systems",
     "dblp_key": "conf/recsys",
-    "website_url": "https://recsys.acm.org/recsys26/call/"
+    "website_url": "https://recsys.acm.org/recsys27/"
   },
   {
     "slug": "ecai",
@@ -977,7 +977,7 @@
     "field": "SE",
     "sub_field": "Software Reliability",
     "dblp_key": "conf/issre",
-    "website_url": "https://cyprusconferences.org/issre2026/"
+    "website_url": "https://conf.researchr.org/track/issre-2027/issre-2027-papers"
   },
   {
     "slug": "icst",
@@ -1087,7 +1087,7 @@
     "field": "Theory",
     "sub_field": "Complexity Theory",
     "dblp_key": "conf/coco",
-    "website_url": "https://computationalcomplexity.org/Archive/2026/cfp.html"
+    "website_url": "https://computationalcomplexity.org/Archive/2027/cfp.html"
   },
   {
     "slug": "isaac",
@@ -1317,7 +1317,7 @@
     "field": "Graphics",
     "sub_field": "Computer Graphics",
     "dblp_key": "conf/siggrapha",
-    "website_url": "https://asia.siggraph.org/2026/submissions/technical-papers/"
+    "website_url": "https://asia.siggraph.org/2027/"
   },
   {
     "slug": "eurographics",
@@ -1837,7 +1837,7 @@
     "field": "Architecture",
     "sub_field": "Embedded Architecture",
     "dblp_key": "conf/hipeac",
-    "website_url": "https://www.hipeac.net/news/7094/hipeac-2026-call-papers/"
+    "website_url": "https://www.hipeac.net/2027/"
   },
   {
     "slug": "iccd",
@@ -1907,7 +1907,7 @@
     "field": "HCI",
     "sub_field": "Mixed/Augmented Reality",
     "dblp_key": "conf/ismar",
-    "website_url": "https://www.ieeeismar.net/2026/"
+    "website_url": "https://www.ieeeismar.net/2027/"
   },
   {
     "slug": "ismb",
