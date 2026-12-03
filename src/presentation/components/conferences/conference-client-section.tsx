@@ -179,7 +179,7 @@ export function ConferenceClientSection({
             : `${filtered.length} conferences`}
         </p>
         <p className="text-xs text-zinc-400">
-          {isKorean ? "데이터 업데이트: 2026.11.23" : "Updated: 2026.11.23"}
+          {isKorean ? "데이터 업데이트: 2026.12.03" : "Updated: 2026.12.03"}
         </p>
       </div>
       <ConferenceList
