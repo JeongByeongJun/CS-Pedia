@@ -26,10 +26,10 @@ export function SiteHeader() {
               Trends
             </Link>
             <Link
-              href="/guides"
+              href="/columns"
               className="hidden sm:flex items-center px-3 py-1.5 text-[13px] text-zinc-600 hover:text-zinc-900 transition-colors rounded-md"
             >
-              Guides
+              Insights
             </Link>
             <Link
               href="/best-papers"

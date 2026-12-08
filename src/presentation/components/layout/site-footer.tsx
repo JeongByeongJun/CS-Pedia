@@ -23,8 +23,8 @@ export function SiteFooter() {
             {isKorean ? "소개" : "About"}
           </Link>
           <span className="text-zinc-300">·</span>
-          <Link href="/guides" className="underline underline-offset-2 hover:text-zinc-600 transition-colors py-2 inline-block">
-            {isKorean ? "가이드" : "Guides"}
+          <Link href="/columns" className="underline underline-offset-2 hover:text-zinc-600 transition-colors py-2 inline-block">
+            {isKorean ? "칼럼" : "Insights"}
           </Link>
           <span className="text-zinc-300">·</span>
           <Link href="/references" className="underline underline-offset-2 hover:text-zinc-600 transition-colors py-2 inline-block">

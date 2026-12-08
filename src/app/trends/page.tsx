@@ -123,7 +123,7 @@ export default async function TrendsPage() {
         </h1>
         <p className="text-sm text-zinc-500 mb-6">
           209개 주요 CS 학회의 acceptance rate, 논문 수, 연구 키워드 흐름을 비교하세요.{" "}
-          <Link href="/guides/cs-keyword-trends-2025" className="text-indigo-600 hover:underline">
+          <Link href="/columns/cs-keyword-trends-2025" className="text-indigo-600 hover:underline">
             2020–2025 키워드 트렌드 리포트 읽기 →
           </Link>
         </p>

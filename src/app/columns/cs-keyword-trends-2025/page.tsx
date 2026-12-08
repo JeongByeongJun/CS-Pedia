@@ -3,17 +3,17 @@ import Link from "next/link";
 import { SiteHeader } from "@/presentation/components/layout/site-header";
 import { SiteFooter } from "@/presentation/components/layout/site-footer";
 import { LocaleText } from "@/presentation/components/ui/locale-text";
-import { GUIDES } from "@/shared/constants/guides";
+import { COLUMNS } from "@/shared/constants/columns";
 
-const GUIDE = GUIDES.find((g) => g.slug === "cs-keyword-trends-2025")!;
-const URL = `https://cs-pedia.io/guides/${GUIDE.slug}`;
+const COLUMN = COLUMNS.find((g) => g.slug === "cs-keyword-trends-2025")!;
+const URL = `https://cs-pedia.io/columns/${COLUMN.slug}`;
 
 export const metadata: Metadata = {
-  title: GUIDE.title,
-  description: GUIDE.description,
+  title: COLUMN.title,
+  description: COLUMN.description,
   openGraph: {
-    title: `${GUIDE.title} — CS-Pedia`,
-    description: GUIDE.description,
+    title: `${COLUMN.title} — CS-Pedia`,
+    description: COLUMN.description,
     url: URL,
     siteName: "CS-Pedia",
     locale: "ko_KR",
@@ -86,10 +86,10 @@ export default function KeywordTrendsReport() {
   const articleJsonLd = {
     "@context": "https://schema.org",
     "@type": "Article",
-    headline: GUIDE.title,
-    description: GUIDE.description,
-    datePublished: GUIDE.published,
-    dateModified: GUIDE.published,
+    headline: COLUMN.title,
+    description: COLUMN.description,
+    datePublished: COLUMN.published,
+    dateModified: COLUMN.published,
     inLanguage: "ko",
     author: { "@type": "Organization", name: "CS-Pedia", url: "https://cs-pedia.io" },
     publisher: { "@type": "Organization", name: "CS-Pedia", url: "https://cs-pedia.io" },
@@ -106,10 +106,10 @@ export default function KeywordTrendsReport() {
         <article className="text-[15px] text-zinc-700 leading-[1.85] [&>p]:my-4">
           <div className="mb-8">
             <div className="text-[11px] tracking-[0.12em] uppercase text-indigo-400 mb-1.5 font-mono font-medium">
-              <Link href="/guides" className="hover:underline">
-                <LocaleText ko="가이드" en="Guides" />
+              <Link href="/columns" className="hover:underline">
+                <LocaleText ko="칼럼" en="Insights" />
               </Link>{" "}
-              · {GUIDE.published.replace(/-/g, ".")}
+              · {COLUMN.published.replace(/-/g, ".")}
             </div>
             <h1 className="font-bold text-2xl sm:text-3xl tracking-[-0.025em] text-zinc-900 leading-snug">
               CS 연구 키워드 트렌드 2020–2025

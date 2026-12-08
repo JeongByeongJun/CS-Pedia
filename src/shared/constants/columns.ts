@@ -1,12 +1,12 @@
-/** Editorial guides and reports under /guides. Newest first. */
-export interface Guide {
+/** Columns (editorial articles and reports) under /columns. Newest first. */
+export interface Column {
   slug: string;
   title: string;
   description: string;
   published: string; // YYYY-MM-DD
 }
 
-export const GUIDES: Guide[] = [
+export const COLUMNS: Column[] = [
   {
     slug: "cs-keyword-trends-2025",
     title: "CS 연구 키워드 트렌드 2020–2025: 논문 34만 편 제목 분석",
