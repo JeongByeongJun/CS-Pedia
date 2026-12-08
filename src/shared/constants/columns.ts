@@ -8,6 +8,13 @@ export interface Column {
 
 export const COLUMNS: Column[] = [
   {
+    slug: "conference-submission-timeline",
+    title: "학회 투고는 어떤 순서로 진행될까: CFP부터 발표까지 단계별 정리",
+    description:
+      "CFP 공개, 초록 등록, 논문 제출, 리뷰와 저자 응답, 결과 통보, 카메라 레디, 등록과 발표까지 국제학회 투고 순서를 정리했습니다. 209개 CS 학회 일정 420건으로 단계별 소요 기간과 분야별 차이도 함께 봤습니다.",
+    published: "2026-12-08",
+  },
+  {
     slug: "korean-top-conference-lists",
     title: "우수학회 인정 기준 비교: BK21·정보과학회·KAIST·서울대·POSTECH 목록은 어떻게 다를까",
     description:
