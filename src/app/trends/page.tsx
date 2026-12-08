@@ -151,7 +151,7 @@ export default async function TrendsPage() {
                   >
                     KEYWORD TREND
                   </h3>
-                  <InfoTooltip text="Semantic Scholar에서 수집한 채택 논문 제목에서 CS 키워드를 추출해 연도별 등장 빈도를 집계합니다." textEn="Extracts CS keywords from accepted paper titles collected via Semantic Scholar and aggregates annual frequency." />
+                  <InfoTooltip text="DBLP에 등재된 논문 제목에서 CS 키워드를 추출해 연도별 등장 빈도를 집계합니다." textEn="Extracts CS keywords from paper titles indexed by DBLP and aggregates annual frequency." />
                 </div>
                 {keywordData.length > 0 ? (
                   <KeywordTrendChart

@@ -29,7 +29,6 @@ import { InfoTooltip } from "@/presentation/components/ui/info-tooltip";
 import { LocaleText } from "@/presentation/components/ui/locale-text";
 import { InstitutionRatings } from "@/presentation/components/conferences/institution-ratings";
 import { DeadlineLocalTime } from "@/presentation/components/conferences/deadline-local-time";
-import { buildConferenceOverview, type OverviewInput } from "@/shared/utils/conference-overview";
 
 interface PageProps {
   params: Promise<{ slug: string }>;
@@ -172,18 +171,6 @@ export default async function ConferenceDetailPage({ params }: PageProps) {
     keyword: kw.keyword as string,
     count: kw.count as number,
   }));
-
-  const overview = buildConferenceOverview({
-    acronym: conference.acronym,
-    nameEn: conference.nameEn,
-    field: conference.field,
-    subField: conference.subField,
-    institutionRatings: ratings ?? [],
-    acceptanceRates: (detail.acceptanceRates as OverviewInput["acceptanceRates"]) ?? [],
-    deadlines: (detail.deadlines as OverviewInput["deadlines"]) ?? [],
-    keywordTrends: (detail.keywordTrends as OverviewInput["keywordTrends"]) ?? [],
-    bestPapers: (detail.bestPapers as OverviewInput["bestPapers"]) ?? [],
-  });
 
   const upcomingDeadline = deadlines.find((d) => d.conferenceStart);
   const resolvedStartDate =
@@ -348,14 +335,6 @@ export default async function ConferenceDetailPage({ params }: PageProps) {
           })()}
         </div>
 
-        {/* 한눈에 보기 — data-driven prose summary */}
-        <Section title={<LocaleText ko="한눈에 보기" en="At a Glance" />}>
-          <p className="text-sm text-zinc-500 mb-4">
-            <LocaleText ko={overview.intro.ko} en={overview.intro.en} />
-          </p>
-          <LocaleText ko={<OverviewList rows={overview.rows.ko} />} en={<OverviewList rows={overview.rows.en} />} />
-        </Section>
-
         {/* 기관 인정 현황 / Rankings */}
         <InstitutionRatings ratings={ratings} />
 
@@ -458,7 +437,7 @@ export default async function ConferenceDetailPage({ params }: PageProps) {
 
         {/* Research Trend */}
         {keywordTrends.length > 0 && (
-          <Section title={<>Research Trend<InfoTooltip text="Semantic Scholar에서 수집한 채택 논문 제목 기반으로 CS 키워드 빈도를 분석합니다. 2년 이상 데이터가 있을 경우 연도별 추이를 확인할 수 있습니다." textEn="Analyzes CS keyword frequency from accepted paper titles collected via Semantic Scholar. Year-over-year trends are shown when data spans 2+ years." /></>}>
+          <Section title={<>Research Trend<InfoTooltip text="DBLP에 등재된 논문 제목 기반으로 CS 키워드 빈도를 분석합니다. 2년 이상 데이터가 있을 경우 연도별 추이를 확인할 수 있습니다." textEn="Analyzes CS keyword frequency from paper titles indexed by DBLP. Year-over-year trends are shown when data spans 2+ years." /></>}>
             <ConferenceKeywordChart data={keywordTrends} />
           </Section>
         )}
@@ -520,19 +499,6 @@ export default async function ConferenceDetailPage({ params }: PageProps) {
         <SiteFooter />
       </main>
     </div>
-  );
-}
-
-function OverviewList({ rows }: { rows: Array<{ label: string; value: string }> }) {
-  return (
-    <dl className="grid grid-cols-[auto_1fr] gap-x-4 gap-y-2 text-sm">
-      {rows.map((r) => (
-        <div key={r.label} className="contents">
-          <dt className="text-zinc-400 whitespace-nowrap">{r.label}</dt>
-          <dd className="text-zinc-700 break-words min-w-0">{r.value}</dd>
-        </div>
-      ))}
-    </dl>
   );
 }
 

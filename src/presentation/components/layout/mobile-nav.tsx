@@ -6,6 +6,7 @@ import { useLocale } from "@/presentation/hooks/use-locale";
 
 const NAV_ITEMS = [
   { href: "/", label: "홈", labelEn: "Home", icon: "🏠" },
+  { href: "/calendar", label: "캘린더", labelEn: "Calendar", icon: "📅" },
   { href: "/trends", label: "트렌드", labelEn: "Trends", icon: "📊" },
   { href: "/best-papers", label: "논문", labelEn: "Papers", icon: "🏆" },
   { href: "/mypage", label: "마이", labelEn: "My", icon: "👤" },

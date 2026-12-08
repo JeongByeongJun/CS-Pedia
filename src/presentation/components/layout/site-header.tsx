@@ -14,6 +14,12 @@ export function SiteHeader() {
 
           <div className="flex items-center gap-1">
             <Link
+              href="/calendar"
+              className="hidden sm:flex items-center px-3 py-1.5 text-[13px] text-zinc-600 hover:text-zinc-900 transition-colors rounded-md"
+            >
+              Calendar
+            </Link>
+            <Link
               href="/trends"
               className="hidden sm:flex items-center px-3 py-1.5 text-[13px] text-zinc-600 hover:text-zinc-900 transition-colors rounded-md"
             >

@@ -25,7 +25,7 @@ export default async function AboutPage() {
         { icon: "🏛️", text: "기관 인정 현황: BK21, KIISE, KAIST, SNU, POSTECH 등급 한눈에 비교" },
         { icon: "🌍", text: "해외 랭킹: CORE, CCF, CSRankings 등급 제공" },
         { icon: "📊", text: "채택률 트렌드: DBLP/OpenAlex 데이터 기반 연도별 채택률" },
-        { icon: "🔍", text: "연구 키워드 트렌드: Semantic Scholar 논문 제목 분석" },
+        { icon: "🔍", text: "연구 키워드 트렌드: DBLP 논문 제목 분석" },
         { icon: "🏆", text: "Best Paper 아카이브: 2020년 이후 2,400편 이상 수록" },
       ]
     : [
@@ -34,7 +34,7 @@ export default async function AboutPage() {
         { icon: "🌍", text: "International rankings: CORE, CCF, and CSRankings ratings at a glance" },
         { icon: "🏛️", text: "Korean institutional ratings: BK21, KIISE, KAIST, SNU, POSTECH" },
         { icon: "📊", text: "Acceptance rate trends: Year-over-year data from DBLP/OpenAlex" },
-        { icon: "🔍", text: "Research keyword trends: Based on Semantic Scholar paper titles" },
+        { icon: "🔍", text: "Research keyword trends: Based on DBLP paper titles" },
         { icon: "🏆", text: "Best Paper archive: 2,400+ awards since 2020" },
       ];
 
@@ -42,14 +42,14 @@ export default async function AboutPage() {
     ? [
         { label: "데드라인", desc: "각 학회 공식 웹사이트에서 수동 검증" },
         { label: "채택률", desc: "DBLP + OpenAlex API 자동 수집 (매주 월요일)" },
-        { label: "키워드 트렌드", desc: "Semantic Scholar 논문 제목 분석" },
+        { label: "키워드 트렌드", desc: "DBLP 논문 제목 분석" },
         { label: "Best Paper", desc: "jeffhuang.com + 공식 학회 사이트" },
         { label: "기관 인정", desc: "한국연구재단(BK21), 한국정보과학회(KIISE), 각 대학 공식 목록" },
       ]
     : [
         { label: "Deadlines", desc: "Manually verified from official conference websites" },
         { label: "Acceptance rates", desc: "DBLP + OpenAlex API (updated every Monday)" },
-        { label: "Keyword trends", desc: "Semantic Scholar paper title analysis" },
+        { label: "Keyword trends", desc: "DBLP paper title analysis" },
         { label: "Best Papers", desc: "jeffhuang.com + official conference sites" },
         { label: "Rankings", desc: "CORE (Australia), CCF (China), CSRankings, BK21 (Korea), KIISE (Korea)" },
       ];
