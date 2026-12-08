@@ -1,6 +1,74 @@
 # Deadline Check Report
 <!-- /deadline-check 스킬 자동 관리 -->
 
+## 2026-12-08 Phase 1–7 전수 조사
+
+- 범위: 등록 학회 209개 전부. 직전 조사(12-03) 이후 바뀐 내용을 중점으로 봤다.
+- 1차 조사: Sonnet 에이전트 42개를 한꺼번에 돌렸다. 동시 접속이 많아 WebFetch 도메인 safety check rate-limit이 걸렸고, 학회 상당수는 검색 스니펫과 2차 출처로만 확인됐다.
+- 2차 재확인: 1차에서 HOLD, incomplete, 불일치가 나온 132개를 8개 그룹으로 나눠 동시 4개씩 다시 돌렸다. 이번엔 공식 원문을 직접 대조했다.
+- 교차검증: 수정 후보 9개 학회의 공식 페이지를 별도 에이전트가 다시 읽었다. 값을 미리 알려주지 않고 원문에서 직접 뽑게 했다.
+- 정책: 12-03과 같다. 공식 원문으로 읽은 값만 확정한다. 2차 출처뿐이거나, tentative이거나, 공식 페이지끼리 충돌하면 HOLD로 둔다.
+- **2026-12-08 반영 완료**: 사용자 확인 후 ⚠️ 8개 학회와 website_url 3개(sigmod, recsys, bibm)를 반영했다. deadlines.json은 440 → 445행 (kdd 2027 second, sigmod 2028 ×4). seed와 `public/data` 재생성을 마쳤고, Supabase 445행 = JSON 445행이다.
+- 원본: 1차 [1](research-2026-12-08-phase1.md) [2](research-2026-12-08-phase2.md) [3](research-2026-12-08-phase3.md) [4](research-2026-12-08-phase4.md) [5](research-2026-12-08-phase5.md) [6](research-2026-12-08-phase6.md) [7](research-2026-12-08-phase7.md), 2차 [recheck](research-2026-12-08-recheck.md)
+
+### 요약
+
+- **다음 회차 CFP 공식 발표: sigmod 2028 1개.** 나머지는 미발표다. ismar 2027, ecai 2027 등은 일정·장소만 공개됐거나 이미 DB에 있다.
+- 수정 대상은 아래 9개 학회. 나머지는 DB와 일치하거나 HOLD.
+- 1차 조사의 오판은 2차에서 정정했다 (fast 2028 "CFP 미공개", cloud 04-11 연장설, interact 03-08, its 23:55, mascots/pg/iccd/ppopp 날짜 의심). 전부 공식 원문상 DB가 맞다.
+
+### ⚠️ DB 수정·추가 (공식 원문 + 교차검증 완료)
+
+| 학회 | 현재 DB | 공식 값 | 출처 |
+|------|--------|--------|------|
+| cvpr 2027 | conf 06-20~06-25 | **06-20~06-24** (workshop 06-20~21, main 06-22~24) | cvpr.thecvf.com/Conferences/2027/Dates |
+| pakdd 2027 | notif 02-26 | **notif 03-12** (paper 12-04 AoE 연장 확인) | pakdd2027.org/pages/dates |
+| iccv 2027 | conf 10-02~10-08 | **10-03~10-07** (W&T 10-03~04, main 10-05~07) | iccv.thecvf.com/Conferences/2027/Dates (홈 헤더·이미지 alt도 3–7; 홈 venue 섹션만 2–8) |
+| ecai 2027 | abs null, paper 04-14, notif 07-15 | **abs 04-26, paper 04-30, notif 07-16** (Phase 1 06-11 / Phase 2 07-16), tz 미표기 | ecai2027.org |
+| performance 2026 | paper 05-31T11:59:59 | **paper 05-22** (구값/신값 병기: 04-24→05-22; abstract 05-15, notif 08-07은 일치) | performance2026.github.io/call/ |
+| kdd 2027 | cycle `first`만 있음 | **cycle `second` 추가**: abs 01-18, paper 01-25, notif 05-03, AoE, 08-01~05 San Jose | kdd2027.kdd.org/research-track-call-for-papers/ |
+| recsys 2027 | 마감 전부 null | **abs 04-01, paper 04-08, notif 06-24, 23:59 AoE** | recsys.acm.org/recsys27/call/ |
+| sigmod 2028 | 없음 | **신규 4행** (아래), 23:59 AoE, 2028-06-17~23 Seoul | 2028.sigmod.org/calls_papers_sigmod_research.shtml |
+
+sigmod 2028 라운드 (notification은 1차 통보일. 2027 행과 같은 기준):
+
+| cycle | abstract | paper | notification |
+|-------|----------|-------|--------------|
+| 1st | 2027-01-10 | 2027-01-17 | 2027-04-25 |
+| 2nd | 2027-04-10 | 2027-04-17 | 2027-07-28 |
+| 3rd | 2027-07-10 | 2027-07-17 | 2027-10-23 |
+| 4th | 2027-10-10 | 2027-10-17 | 2028-01-23 |
+
+### 🔗 website_url 업데이트 대상
+
+| 학회 | 현재 URL | → 새 URL | 사유 |
+|------|----------|----------|------|
+| sigmod | https://2027.sigmod.org/calls_papers_sigmod_research.shtml | https://2028.sigmod.org/calls_papers_sigmod_research.shtml | 2027 마감 종료 + 2028 CFP 발표 |
+| recsys | https://recsys.acm.org/recsys27/ | https://recsys.acm.org/recsys27/call/ | 2027 CFP 페이지 공개 (선택) |
+| bibm | https://ieeebibm.org/BIBM2026/ | https://www3.cs.stonybrook.edu/~bibm2026/ | 공식 사이트 이전 (선택) |
+
+### ⏸ 보류 (HOLD)
+
+| 학회 | 사유 |
+|------|------|
+| eurosys 2027 | 여전히 충돌. 헤더는 04-19~22, 홈 본문은 "April 19 to 23". DB 04-23 유지 |
+| icpr 2027 | notif 06-14 (DB 05-31). 공식 dates 페이지가 모든 날짜를 tentative로 표기 |
+| dasfaa 2027 | 같은 페이지에 notif 01-25와 02-04가 병기됨. 어느 쪽이 취소선인지 텍스트로 판별 불가 |
+| wacv 2027 | R2 최종결정이 CFP 페이지는 10-09, Dates 페이지는 10-14로 다름. DB 10-09 |
+| iclp 2026 | 공식 CFP 게시글이 01-24/01-31/03-05라 DB(01-31/02-07/03-12)보다 정확히 7일 이르다. 연장 반영값으로 보이지만 연장 공지를 못 읽었다 (지난 회차) |
+| lctes 2026 | 같은 페이지에서 본문은 03-06/03-13, 사이드바는 03-13/03-20 (DB = 사이드바). 지난 회차 |
+| sac 2027 | notif 11-13과 11-20이 병기됨 (지난 일자) |
+| sc 2026 | 학회일이 페이지 안에서 11-16~18과 11-16~19로 충돌. DB 11-14~19 (지난 회차) |
+| esorics 2026 | 구글사이트는 09-14~18 (DB와 같음), IEEE 캘린더는 09-21~25 |
+| edbt 2027 | 공식은 날짜만 게시. DB의 17:00 PST/PDT 근거 없음 (2차는 23:59 AoE) |
+| cc 2027 | paper 12-03 AoE에 "updated" 표기와 "Tue 8 Dec" 조각이 있어 연장 가능성 있음. 연장 공지는 없음 |
+| 봇 차단·접속 불가 | infocom, noms, secon (HTTP 418), sdm, soda (siam.org 403), icalp, socg, conext (JS SPA) |
+| 공식 미게시 | asiacrypt/assets/cases/codes-isss/emsoft 2027 마감, ccs 2027 CFP "Coming Soon", soups 2027, usenix-security 2028, ismb 2028, iros 2028, msst 2027, hipeac 일자, sca·sigcomm·popl 일부 |
+
+*deadlines.json 업데이트: ⚠️ 항목 반영 후 `npx pnpm seed` (static data 재생성 포함)*
+
+---
+
 ## 2026-12-03 Phase 1–7 전수 조사
 
 - 범위: 등록 209개 학회 전부. 42개 그룹(Sonnet 조사 에이전트)이 DB 최신 회차를 검증하고 다음 회차 CFP를 조사했다. 공식 사이트를 우선했다.

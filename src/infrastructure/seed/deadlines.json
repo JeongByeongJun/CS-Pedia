@@ -1555,6 +1555,19 @@
     "updated_at": "2026-07-20"
   },
   {
+    "conference_slug": "kdd",
+    "year": 2027,
+    "cycle": "second",
+    "abstract_deadline": "2027-01-18T23:59:00Z",
+    "paper_deadline": "2027-01-25T23:59:00Z",
+    "notification_date": "2027-05-03T00:00:00Z",
+    "conference_start": "2027-08-01",
+    "conference_end": "2027-08-05",
+    "venue": "San Jose, CA, USA",
+    "timezone": "AoE",
+    "updated_at": "2026-12-08"
+  },
+  {
     "conference_slug": "lics",
     "year": 2026,
     "cycle": "main",
@@ -3670,6 +3683,58 @@
     "updated_at": "2026-11-12"
   },
   {
+    "conference_slug": "sigmod",
+    "year": 2028,
+    "cycle": "1st",
+    "abstract_deadline": "2027-01-10T23:59:00Z",
+    "paper_deadline": "2027-01-17T23:59:00Z",
+    "notification_date": "2027-04-25T00:00:00Z",
+    "conference_start": "2028-06-17",
+    "conference_end": "2028-06-23",
+    "venue": "Seoul, Korea",
+    "timezone": "AoE",
+    "updated_at": "2026-12-08"
+  },
+  {
+    "conference_slug": "sigmod",
+    "year": 2028,
+    "cycle": "2nd",
+    "abstract_deadline": "2027-04-10T23:59:00Z",
+    "paper_deadline": "2027-04-17T23:59:00Z",
+    "notification_date": "2027-07-28T00:00:00Z",
+    "conference_start": "2028-06-17",
+    "conference_end": "2028-06-23",
+    "venue": "Seoul, Korea",
+    "timezone": "AoE",
+    "updated_at": "2026-12-08"
+  },
+  {
+    "conference_slug": "sigmod",
+    "year": 2028,
+    "cycle": "3rd",
+    "abstract_deadline": "2027-07-10T23:59:00Z",
+    "paper_deadline": "2027-07-17T23:59:00Z",
+    "notification_date": "2027-10-23T00:00:00Z",
+    "conference_start": "2028-06-17",
+    "conference_end": "2028-06-23",
+    "venue": "Seoul, Korea",
+    "timezone": "AoE",
+    "updated_at": "2026-12-08"
+  },
+  {
+    "conference_slug": "sigmod",
+    "year": 2028,
+    "cycle": "4th",
+    "abstract_deadline": "2027-10-10T23:59:00Z",
+    "paper_deadline": "2027-10-17T23:59:00Z",
+    "notification_date": "2028-01-23T00:00:00Z",
+    "conference_start": "2028-06-17",
+    "conference_end": "2028-06-23",
+    "venue": "Seoul, Korea",
+    "timezone": "AoE",
+    "updated_at": "2026-12-08"
+  },
+  {
     "conference_slug": "acml",
     "year": 2026,
     "cycle": "main",
@@ -4089,13 +4154,13 @@
     "year": 2026,
     "cycle": "main",
     "abstract_deadline": "2026-05-15T23:59:00Z",
-    "paper_deadline": "2026-05-31T11:59:59Z",
+    "paper_deadline": "2026-05-22T23:59:00Z",
     "notification_date": "2026-08-07T00:00:00Z",
     "conference_start": "2026-11-03",
     "conference_end": "2026-11-05",
     "venue": "Ghent, Belgium",
     "timezone": "AoE",
-    "updated_at": "2026-09-28"
+    "updated_at": "2026-12-08"
   },
   {
     "conference_slug": "pets",
@@ -4846,23 +4911,23 @@
     "paper_deadline": "2026-11-16T23:59:00Z",
     "notification_date": "2027-02-25T00:00:00Z",
     "conference_start": "2027-06-20",
-    "conference_end": "2027-06-25",
+    "conference_end": "2027-06-24",
     "venue": "Seattle, WA, USA",
     "timezone": "AoE",
-    "updated_at": "2026-09-09"
+    "updated_at": "2026-12-08"
   },
   {
     "conference_slug": "ecai",
     "year": 2027,
     "cycle": "main",
-    "abstract_deadline": null,
-    "paper_deadline": "2027-04-14T00:00:00Z",
-    "notification_date": "2027-07-15T00:00:00Z",
+    "abstract_deadline": "2027-04-26T00:00:00Z",
+    "paper_deadline": "2027-04-30T00:00:00Z",
+    "notification_date": "2027-07-16T00:00:00Z",
     "conference_start": "2027-10-02",
     "conference_end": "2027-10-07",
     "venue": "Athens, Greece",
     "timezone": null,
-    "updated_at": "2026-09-09"
+    "updated_at": "2026-12-08"
   },
   {
     "conference_slug": "icfp",
@@ -5274,11 +5339,11 @@
     "abstract_deadline": null,
     "paper_deadline": null,
     "notification_date": null,
-    "conference_start": "2027-10-02",
-    "conference_end": "2027-10-08",
+    "conference_start": "2027-10-03",
+    "conference_end": "2027-10-07",
     "venue": "Hong Kong",
     "timezone": null,
-    "updated_at": "2026-09-28"
+    "updated_at": "2026-12-08"
   },
   {
     "conference_slug": "icdcs",
@@ -5442,12 +5507,12 @@
     "cycle": "main",
     "abstract_deadline": null,
     "paper_deadline": "2026-12-04T23:59:00Z",
-    "notification_date": "2027-02-26T00:00:00Z",
+    "notification_date": "2027-03-12T00:00:00Z",
     "conference_start": "2027-06-29",
     "conference_end": "2027-07-02",
     "venue": "Wellington, New Zealand",
     "timezone": "AoE",
-    "updated_at": "2026-11-23"
+    "updated_at": "2026-12-08"
   },
   {
     "conference_slug": "podc",
@@ -5492,14 +5557,14 @@
     "conference_slug": "recsys",
     "year": 2027,
     "cycle": "main",
-    "abstract_deadline": null,
-    "paper_deadline": null,
-    "notification_date": null,
+    "abstract_deadline": "2027-04-01T23:59:00Z",
+    "paper_deadline": "2027-04-08T23:59:00Z",
+    "notification_date": "2027-06-24T00:00:00Z",
     "conference_start": "2027-08-23",
     "conference_end": "2027-08-27",
     "venue": "Honolulu, HI, USA",
-    "timezone": null,
-    "updated_at": "2026-09-28"
+    "timezone": "AoE",
+    "updated_at": "2026-12-08"
   },
   {
     "conference_slug": "rss",

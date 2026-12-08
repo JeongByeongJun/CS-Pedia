@@ -127,7 +127,7 @@
     "field": "AI/ML",
     "sub_field": "Recommender Systems",
     "dblp_key": "conf/recsys",
-    "website_url": "https://recsys.acm.org/recsys27/"
+    "website_url": "https://recsys.acm.org/recsys27/call/"
   },
   {
     "slug": "ecai",
@@ -717,7 +717,7 @@
     "field": "DB",
     "sub_field": "Database",
     "dblp_key": "conf/sigmod",
-    "website_url": "https://2027.sigmod.org/calls_papers_sigmod_research.shtml"
+    "website_url": "https://2028.sigmod.org/calls_papers_sigmod_research.shtml"
   },
   {
     "slug": "vldb",
@@ -1767,7 +1767,7 @@
     "field": "AI/ML",
     "sub_field": "Bioinformatics",
     "dblp_key": "conf/bibm",
-    "website_url": "https://ieeebibm.org/BIBM2026/"
+    "website_url": "https://www3.cs.stonybrook.edu/~bibm2026/"
   },
   {
     "slug": "ccgrid",
