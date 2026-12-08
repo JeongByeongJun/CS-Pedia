@@ -130,6 +130,12 @@ export async function deduplicateBestPapers(): Promise<number> {
   return toDelete.length;
 }
 
+/** Removes every keyword row of one conference (used before re-inserting with --replace). */
+export async function deleteKeywordTrendsForConference(conferenceId: string): Promise<void> {
+  const { error } = await supabase.from("keyword_trends").delete().eq("conference_id", conferenceId);
+  if (error) throw error;
+}
+
 export async function upsertKeywordTrends(
   rows: {
     conference_id: string;

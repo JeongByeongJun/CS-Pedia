@@ -1,6 +1,5 @@
-import { fetchDblpPaperCounts } from "./sources/dblp";
 import { fetchOpenAlexWorksCounts } from "./sources/openalex";
-import { fetchDblpPaperTitles } from "./sources/dblp-titles";
+import { countByYear, loadDblpDumpPapers } from "./sources/dblp-dump";
 import { extractKeywords } from "./keywords";
 import {
   getConferenceSlugsAndIds,
@@ -13,6 +12,10 @@ async function run() {
 
   const conferences = await getConferenceSlugsAndIds();
   console.log(`Found ${conferences.size} conferences in DB\n`);
+
+  // One pass over the DBLP XML dump feeds both phases (the search API is bot-walled).
+  const dblpKeys = [...conferences.values()].map((c) => c.dblpKey).filter((k): k is string => !!k);
+  const dumpPapers = await loadDblpDumpPapers(dblpKeys, 2020);
 
   const newRates: {
     conference_id: string;
@@ -33,8 +36,10 @@ async function run() {
       `[${processed}/${total}] ${slug} (DBLP: ${conf.dblpKey})...`,
     );
 
-    // Fetch from DBLP
-    const dblpData = await fetchDblpPaperCounts(conf.dblpKey);
+    // Paper counts from the DBLP dump
+    const dblpData = [...countByYear(dumpPapers.get(conf.dblpKey) ?? [])].map(
+      ([year, numberOfPapers]) => ({ year, numberOfPapers }),
+    );
 
     // Fetch from OpenAlex
     const oaData = await fetchOpenAlexWorksCounts(conf.nameEn);
@@ -94,7 +99,7 @@ async function run() {
       count: number;
     }[] = [];
 
-    const allPapers = await fetchDblpPaperTitles(conf.dblpKey, 2020);
+    const allPapers = dumpPapers.get(conf.dblpKey) ?? [];
     // Group by year
     const papersByYear = new Map<number, typeof allPapers>();
     for (const p of allPapers) {
@@ -128,6 +133,9 @@ async function run() {
   }
 
   console.log(`\nTotal keyword entries upserted: ${kwTotal}`);
+  if (kwTotal === 0) {
+    throw new Error("No keyword entries were upserted — the DBLP source is probably broken");
+  }
 
   console.log("\nPipeline complete!");
 }

@@ -1,29 +1,38 @@
 /**
- * CS 키워드 사전 + 제목에서 키워드 추출
+ * CS 키워드 사전 + 논문 제목에서 키워드 추출
  *
- * longest-first 정렬로 "Large Language Model"이 "Language Model"보다 먼저 매칭.
- * word boundary (\b)로 부분 매칭 방지.
+ * 사전 항목은 `"Label"` 또는 `["Label", ...별칭]` 형식이다. 별칭은 모두 Label 하나로 집계된다.
+ *
+ * 매칭 규칙:
+ * - 복수형 허용: "LLM" → "LLMs", "Diffusion Model" → "Diffusion Models"
+ * - 하이픈·공백 변형 허용: "Pre-Training" → "Pretraining", "Pre-training", "Pre Training"
+ * - 대소문자: 일반 단어는 무시, 약어(대문자가 2개 이상인 한 단어, 예: AR, SAT, LoRA, IoT)는 그대로 일치해야 함
+ * - 긴 별칭이 먼저 매칭되고 그 구간은 지워진다. "Graph Neural Networks"는 GNN으로만 세고 Graph로는 안 센다.
+ * - 한 제목에서 같은 Label은 한 번만 센다.
+ *
+ * 너무 일반적인 단어(Efficient, 3D, Graph, Complexity, Latency 등)는 일부러 넣지 않았다.
  */
 
-export const KEYWORD_CATEGORIES: Record<string, string[]> = {
+type Entry = string | [label: string, ...aliases: string[]];
+
+export const KEYWORD_CATEGORIES: Record<string, Entry[]> = {
   "LLM & Language Models": [
-    "Large Language Model",
+    ["LLM", "Large Language Model", "ChatGPT", "GPT"],
     "Language Model",
-    "LLM",
-    "GPT",
-    "ChatGPT",
     "Instruction Tuning",
     "RLHF",
     "In-Context Learning",
     "Chain-of-Thought",
     "Prompt",
-    "Fine-Tuning",
-    "Pretraining",
-    "Pre-Training",
+    ["Fine-Tuning", "Fine-Tuned"],
+    ["Pretraining", "Pre-Trained"],
+    "Reasoning",
+    "Hallucination",
+    ["KV Cache", "Key-Value Cache"],
+    "Test-Time",
   ],
   "Generative Models": [
-    "Diffusion Model",
-    "Diffusion",
+    ["Diffusion", "Diffusion Model"],
     "Text-to-Image",
     "Image Generation",
     "Video Generation",
@@ -35,28 +44,24 @@ export const KEYWORD_CATEGORIES: Record<string, string[]> = {
     "Autoregressive",
   ],
   "Transformer & Attention": [
-    "Vision Transformer",
+    ["Vision Transformer", "ViT"],
     "Transformer",
     "Self-Attention",
     "Attention",
-    "ViT",
     "BERT",
+    ["State Space Model", "Mamba"],
   ],
   "Graph Neural Networks": [
-    "Graph Neural Network",
+    ["GNN", "Graph Neural Network", "GCN", "Graph Convolutional Network"],
     "Knowledge Graph",
     "Graph Transformer",
-    "GNN",
-    "GCN",
     "Message Passing",
-    "Graph",
   ],
   "Reinforcement Learning": [
-    "Reinforcement Learning",
+    ["Reinforcement Learning", "RL"],
     "Reward Model",
     "Multi-Agent",
     "Policy Optimization",
-    "RL",
   ],
   "Computer Vision": [
     "Object Detection",
@@ -67,9 +72,9 @@ export const KEYWORD_CATEGORIES: Record<string, string[]> = {
     "Depth Estimation",
     "Image Restoration",
     "Super-Resolution",
-    "3D Gaussian",
-    "NeRF",
-    "3D",
+    ["3D Gaussian Splatting", "3D Gaussian", "Gaussian Splatting"],
+    ["NeRF", "Neural Radiance Field", "Radiance Field"],
+    ["Vision-Language", "Vision-Language Model", "VLM"],
   ],
   NLP: [
     "Machine Translation",
@@ -91,9 +96,10 @@ export const KEYWORD_CATEGORIES: Record<string, string[]> = {
     "Backdoor",
     "Watermark",
     "Jailbreak",
+    "Unlearning",
   ],
   Efficiency: [
-    "Mixture of Experts",
+    ["MoE", "Mixture of Experts"],
     "Knowledge Distillation",
     "Quantization",
     "Pruning",
@@ -101,15 +107,12 @@ export const KEYWORD_CATEGORIES: Record<string, string[]> = {
     "Low-Rank",
     "LoRA",
     "Sparse",
-    "MoE",
-    "Efficient",
   ],
   "Representation Learning": [
     "Contrastive Learning",
     "Self-Supervised",
     "Representation Learning",
     "Foundation Model",
-    "Pre-Training",
     "Multimodal",
     "Embedding",
     "CLIP",
@@ -125,9 +128,8 @@ export const KEYWORD_CATEGORIES: Record<string, string[]> = {
     "Gradient Descent",
   ],
   "Retrieval & Agents": [
-    "Retrieval-Augmented",
-    "RAG",
-    "Agent",
+    ["RAG", "Retrieval-Augmented"],
+    ["Agent", "Agentic"],
     "Autonomous",
   ],
   "Data & Benchmarks": [
@@ -155,7 +157,7 @@ export const KEYWORD_CATEGORIES: Record<string, string[]> = {
     "Memory Management",
     "Storage",
     "File System",
-    "Scheduling",
+    ["Scheduling", "Scheduler"],
     "RDMA",
     "SmartNIC",
     "FPGA",
@@ -190,8 +192,7 @@ export const KEYWORD_CATEGORIES: Record<string, string[]> = {
     "Speculative",
     "Branch Prediction",
     "DRAM",
-    "Processing-in-Memory",
-    "PIM",
+    ["Processing-in-Memory", "PIM"],
     "Chiplet",
     "NoC",
     "Interconnect",
@@ -205,8 +206,7 @@ export const KEYWORD_CATEGORIES: Record<string, string[]> = {
     "Encryption",
     "Homomorphic",
     "Zero-Knowledge",
-    "Multi-Party Computation",
-    "MPC",
+    ["Multi-Party Computation", "Secure Multi-Party Computation"],
     "Lattice",
     "Post-Quantum",
     "Signature",
@@ -220,27 +220,24 @@ export const KEYWORD_CATEGORIES: Record<string, string[]> = {
     "Access Control",
     "Authentication",
     "Side-Channel",
-    "Trusted Execution",
+    ["Trusted Execution", "TEE"],
     "SGX",
-    "TEE",
     "Secure Computation",
     "TLS",
     "PKI",
   ],
   // === Networks ===
-  "Networking": [
+  Networking: [
     "Congestion Control",
     "TCP",
     "Routing",
-    "Software-Defined Networking",
-    "SDN",
+    ["SDN", "Software-Defined Networking", "Software-Defined Network"],
     "NFV",
     "5G",
     "6G",
     "IoT",
     "Edge Computing",
     "CDN",
-    "Datacenter",
     "Data Center",
     "Network Function",
     "Programmable Switch",
@@ -248,9 +245,6 @@ export const KEYWORD_CATEGORIES: Record<string, string[]> = {
     "Wireless",
     "Cellular",
     "Spectrum",
-    "Latency",
-    "Throughput",
-    "Bandwidth",
     "QoS",
   ],
   // === Database ===
@@ -259,7 +253,6 @@ export const KEYWORD_CATEGORIES: Record<string, string[]> = {
     "Query Processing",
     "Transaction",
     "ACID",
-    "Index",
     "B-Tree",
     "LSM",
     "OLAP",
@@ -274,7 +267,6 @@ export const KEYWORD_CATEGORIES: Record<string, string[]> = {
     "Vector Database",
     "Embedding Index",
     "Approximate Query",
-    "Join",
     "Cardinality Estimation",
     "Learned Index",
   ],
@@ -299,8 +291,7 @@ export const KEYWORD_CATEGORIES: Record<string, string[]> = {
     "Code Completion",
     "Copilot",
     "LLM for Code",
-    "APR",
-    "Automated Program Repair",
+    ["Program Repair", "Automated Program Repair", "APR"],
   ],
   // === HCI ===
   "HCI & Interaction": [
@@ -311,11 +302,9 @@ export const KEYWORD_CATEGORIES: Record<string, string[]> = {
     "Gesture",
     "Eye Tracking",
     "Mixed Reality",
-    "Augmented Reality",
-    "Virtual Reality",
-    "AR",
-    "VR",
-    "XR",
+    ["AR", "Augmented Reality"],
+    ["VR", "Virtual Reality"],
+    ["XR", "Extended Reality"],
     "Wearable",
     "Conversational",
     "Chatbot",
@@ -330,17 +319,13 @@ export const KEYWORD_CATEGORIES: Record<string, string[]> = {
     "Global Illumination",
     "Mesh",
     "Texture",
-    "Simulation",
     "Physics-Based",
     "Fluid",
     "Deformable",
     "Animation",
     "Motion Capture",
-    "Gaussian Splatting",
-    "Radiance Field",
     "Neural Rendering",
     "Reconstruction",
-    "Shape",
   ],
   // === PL ===
   "Programming Languages": [
@@ -373,10 +358,8 @@ export const KEYWORD_CATEGORIES: Record<string, string[]> = {
     "Path Planning",
     "Sim-to-Real",
     "Imitation Learning",
-    "Autonomous Driving",
-    "Self-Driving",
-    "Drone",
-    "UAV",
+    ["Autonomous Driving", "Self-Driving"],
+    ["UAV", "Drone"],
     "Humanoid",
     "Legged Robot",
   ],
@@ -388,7 +371,6 @@ export const KEYWORD_CATEGORIES: Record<string, string[]> = {
     "Streaming Algorithm",
     "Sublinear",
     "NP-Hard",
-    "Complexity",
     "Lower Bound",
     "Upper Bound",
     "Combinatorial",
@@ -396,8 +378,7 @@ export const KEYWORD_CATEGORIES: Record<string, string[]> = {
     "Convex",
     "Matroid",
     "Submodular",
-    "Parameterized",
-    "Fixed-Parameter",
+    ["Parameterized", "Fixed-Parameter"],
   ],
   // === Real-Time & Embedded ===
   "Real-Time & Embedded": [
@@ -405,42 +386,64 @@ export const KEYWORD_CATEGORIES: Record<string, string[]> = {
     "Embedded",
     "Worst-Case",
     "WCET",
-    "Deadline",
     "Schedulability",
     "Mixed-Criticality",
-    "Cyber-Physical",
-    "CPS",
+    ["Cyber-Physical", "CPS"],
     "Automotive",
   ],
 };
 
-// Flatten and sort longest-first for greedy matching
-export const KEYWORDS: string[] = Object.values(KEYWORD_CATEGORIES)
-  .flat()
-  // Deduplicate
-  .filter((v, i, a) => a.indexOf(v) === i)
-  .sort((a, b) => b.length - a.length);
+/** 별칭 → 대표 Label. */
+const ALIASES: { alias: string; label: string }[] = [];
+for (const entries of Object.values(KEYWORD_CATEGORIES)) {
+  for (const e of entries) {
+    const [label, ...rest] = typeof e === "string" ? [e] : e;
+    for (const alias of [label, ...rest]) {
+      if (!ALIASES.some((a) => a.alias === alias)) ALIASES.push({ alias, label });
+    }
+  }
+}
 
-// Pre-compiled regex patterns (case-insensitive, word-boundary)
-const KEYWORD_PATTERNS: { keyword: string; regex: RegExp }[] = KEYWORDS.map(
-  (kw) => ({
-    keyword: kw,
-    regex: new RegExp(
-      `\\b${kw.replace(/[-/\\^$*+?.()|[\]{}]/g, "\\$&")}\\b`,
-      "i",
-    ),
-  }),
+/** 대표 Label 목록 (중복 없음). */
+export const KEYWORDS: string[] = [...new Set(ALIASES.map((a) => a.label))];
+
+/**
+ * 약어면 대소문자를 구분한다. 공백이 없고, 하이픈·슬래시로 나눈 조각 중 하나라도
+ * 첫 글자 뒤에 대문자가 있으면 약어로 본다 (AR, SAT, LoRA, IoT, 5G, RISC-V, CI/CD).
+ * "Fine-Tuning", "B-Tree"처럼 조각마다 첫 글자만 대문자인 단어는 대소문자를 무시한다.
+ */
+function isAcronym(alias: string): boolean {
+  return !/\s/.test(alias) && alias.split(/[-/]/).some((part) => /[A-Z]/.test(part.slice(1)));
+}
+
+function buildPattern(alias: string): RegExp {
+  const body = alias
+    .split(/[-\s]+/)
+    .map((part) => part.replace(/[/\\^$*+?.()|[\]{}]/g, "\\$&"))
+    .join("[-\\s]?");
+  // Letter-final aliases may take a plural suffix; "B-Tree" → "B-Trees", "LLM" → "LLMs".
+  const plural = /[A-Za-z]$/.test(alias) ? "(?:e?s)?" : "";
+  return new RegExp(`(?<![A-Za-z0-9])${body}${plural}(?![A-Za-z0-9])`, isAcronym(alias) ? "g" : "gi");
+}
+
+// Longest alias first so that longer phrases claim their span before shorter ones.
+const PATTERNS = ALIASES.map((a) => ({ ...a, regex: buildPattern(a.alias) })).sort(
+  (a, b) => b.alias.length - a.alias.length,
 );
 
 /**
- * 논문 제목에서 매칭되는 키워드를 추출
+ * 논문 제목에서 대표 Label 목록을 추출한다. 같은 Label은 한 번만 들어간다.
  */
 export function extractKeywords(title: string): string[] {
-  const found: string[] = [];
-  for (const { keyword, regex } of KEYWORD_PATTERNS) {
-    if (regex.test(title)) {
-      found.push(keyword);
-    }
+  let text = title;
+  const found = new Set<string>();
+  for (const { label, regex } of PATTERNS) {
+    regex.lastIndex = 0;
+    if (!regex.test(text)) continue;
+    found.add(label);
+    regex.lastIndex = 0;
+    // Blank out the matched span so shorter aliases inside it cannot match again.
+    text = text.replace(regex, (m) => " ".repeat(m.length));
   }
-  return found;
+  return [...found];
 }

@@ -1,21 +1,31 @@
-import { fetchDblpPaperTitles } from "./sources/dblp-titles";
+import { loadDblpDumpPapers } from "./sources/dblp-dump";
 import { extractKeywords } from "./keywords";
-import { getConferenceSlugsAndIds, upsertKeywordTrends } from "./supabase-writer";
+import {
+  deleteKeywordTrendsForConference,
+  getConferenceSlugsAndIds,
+  upsertKeywordTrends,
+} from "./supabase-writer";
 import { createClient } from "@supabase/supabase-js";
 
 type Options = {
   startFrom: string | null;
+  /** Delete a conference's existing keyword rows before writing new ones (after a dictionary change). */
+  replace: boolean;
 };
 
 function parseArgs(argv: string[]): Options {
   const options: Options = {
     startFrom: null,
+    replace: false,
   };
 
   for (const arg of argv) {
     const [key, value] = arg.split("=");
     if (key === "--start-from" && value) {
       options.startFrom = value;
+    }
+    if (key === "--replace") {
+      options.replace = true;
     }
   }
 
@@ -24,9 +34,12 @@ function parseArgs(argv: string[]): Options {
 
 async function run() {
   const options = parseArgs(process.argv.slice(2));
-  console.log("── Phase 3 only: Keyword Trends (DBLP) ──\n");
+  console.log("── Keyword Trends only (DBLP XML dump) ──\n");
   if (options.startFrom) {
     console.log(`Resuming from slug: ${options.startFrom}\n`);
+  }
+  if (options.replace) {
+    console.log("Replace mode: existing keyword rows are deleted per conference before writing\n");
   }
 
   const conferences = await getConferenceSlugsAndIds();
@@ -51,6 +64,9 @@ async function run() {
     }
   }
 
+  const dblpKeys = [...conferences.values()].map((c) => c.dblpKey).filter((k): k is string => !!k);
+  const dumpPapers = await loadDblpDumpPapers(dblpKeys, 2020);
+
   let kwProcessed = 0;
   let kwTotal = 0;
   let started = !options.startFrom;
@@ -70,7 +86,7 @@ async function run() {
 
     console.log(`[KW ${kwProcessed}/${total}] ${slug}...`);
 
-    const allPapers = await fetchDblpPaperTitles(conf.dblpKey, 2020);
+    const allPapers = dumpPapers.get(conf.dblpKey) ?? [];
     if (allPapers.length === 0) continue;
 
     // Group by year
@@ -110,6 +126,8 @@ async function run() {
     }
 
     if (confRows.length > 0) {
+      // Only replace when there is something to write, so a source hiccup never empties a conference.
+      if (options.replace) await deleteKeywordTrendsForConference(conf.id);
       const n = await upsertKeywordTrends(confRows);
       kwTotal += n;
       console.log(`  → Saved ${n} keyword entries`);
@@ -121,6 +139,9 @@ async function run() {
   }
 
   console.log(`\nTotal keyword entries upserted: ${kwTotal}`);
+  if (kwTotal === 0) {
+    throw new Error("No keyword entries were upserted — the DBLP source is probably broken");
+  }
   console.log("Done!");
 }
 
