@@ -1,5 +1,6 @@
 import { redirect } from "next/navigation";
 import { headers } from "next/headers";
+import { isKoreanRequest } from "@/shared/utils/locale";
 import type { Metadata } from "next";
 import { createSupabaseServerClient } from "@/infrastructure/supabase/server";
 import { getConferences, userRepo, bookmarkRepo } from "@/infrastructure/container";
@@ -11,8 +12,7 @@ import { UserStats } from "@/presentation/components/mypage/user-stats";
 import { LogoutButton } from "@/presentation/components/mypage/logout-button";
 
 export async function generateMetadata(): Promise<Metadata> {
-  const country = (await headers()).get("x-vercel-ip-country");
-  const isKorean = country === "KR";
+  const isKorean = isKoreanRequest(await headers());
   return {
     title: "My Page",
     description: isKorean
@@ -23,8 +23,7 @@ export async function generateMetadata(): Promise<Metadata> {
 
 export default async function MyPage() {
   const headersList = await headers();
-  const country = headersList.get("x-vercel-ip-country") ?? "";
-  const isKorean = country === "KR";
+  const isKorean = isKoreanRequest(headersList);
 
   const supabase = await createSupabaseServerClient();
   const {

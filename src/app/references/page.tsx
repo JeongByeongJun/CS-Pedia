@@ -1,12 +1,12 @@
 import type { Metadata } from "next";
 import { headers } from "next/headers";
+import { isKoreanRequest } from "@/shared/utils/locale";
 import { SiteHeader } from "@/presentation/components/layout/site-header";
 import { SiteFooter } from "@/presentation/components/layout/site-footer";
 import ratings from "@/infrastructure/seed/institution-ratings.json";
 
 export async function generateMetadata(): Promise<Metadata> {
-  const country = (await headers()).get("x-vercel-ip-country");
-  const isKorean = country === "KR";
+  const isKorean = isKoreanRequest(await headers());
   return {
     title: isKorean ? "우수학회 목록 출처" : "Ranking Sources",
     description: isKorean
@@ -238,8 +238,7 @@ function SourceCard({ s, rated, isKorean }: { s: Source; rated: number; isKorean
 }
 
 export default async function ReferencesPage() {
-  const country = (await headers()).get("x-vercel-ip-country");
-  const isKorean = country === "KR";
+  const isKorean = isKoreanRequest(await headers());
   const rated = countRated();
   const groups = isKorean
     ? [

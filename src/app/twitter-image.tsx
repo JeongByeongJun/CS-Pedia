@@ -1,5 +1,6 @@
 import { ImageResponse } from "next/og";
 import { headers } from "next/headers";
+import { isKoreanRequest } from "@/shared/utils/locale";
 
 export const runtime = "edge";
 export const alt = "CS-Pedia";
@@ -7,8 +8,7 @@ export const size = { width: 1200, height: 630 };
 export const contentType = "image/png";
 
 export default async function TwitterImage() {
-  const country = (await headers()).get("x-vercel-ip-country");
-  const isKorean = country === "KR";
+  const isKorean = isKoreanRequest(await headers());
 
   return new ImageResponse(
     (

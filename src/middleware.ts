@@ -1,5 +1,6 @@
 import { createServerClient } from "@supabase/ssr";
 import { NextResponse, type NextRequest } from "next/server";
+import { isKoreanRequest } from "@/shared/utils/locale";
 
 export async function middleware(request: NextRequest) {
   // Block hidden pages
@@ -13,12 +14,13 @@ export async function middleware(request: NextRequest) {
 
   let response = NextResponse.next({ request });
 
-  // Detect preferred language from Accept-Language header
-  const needsLangCookie = !request.cookies.has("preferred-lang");
-  let preferredLang: "ko" | "en" | null = null;
-  if (needsLangCookie) {
-    const acceptLanguage = request.headers.get("accept-language") ?? "";
-    preferredLang = acceptLanguage.toLowerCase().includes("ko") ? "ko" : "en";
+  // Keep the preferred-lang cookie (read by client components) in line with the shared rule.
+  // There is no manual language switch, so it is recomputed on every request; a stale
+  // value (e.g. "en" set once from an English browser) no longer sticks for a year.
+  const detectedLang = isKoreanRequest(request.headers) ? "ko" : "en";
+  const preferredLang: "ko" | "en" | null =
+    request.cookies.get("preferred-lang")?.value === detectedLang ? null : detectedLang;
+  if (preferredLang) {
     response.cookies.set("preferred-lang", preferredLang, {
       maxAge: 31536000,
       path: "/",

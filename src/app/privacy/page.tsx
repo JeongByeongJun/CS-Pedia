@@ -1,11 +1,11 @@
 import type { Metadata } from "next";
 import { headers } from "next/headers";
+import { isKoreanRequest } from "@/shared/utils/locale";
 import { SiteHeader } from "@/presentation/components/layout/site-header";
 import { SiteFooter } from "@/presentation/components/layout/site-footer";
 
 export async function generateMetadata(): Promise<Metadata> {
-  const country = (await headers()).get("x-vercel-ip-country");
-  const isKorean = country === "KR";
+  const isKorean = isKoreanRequest(await headers());
   return {
     title: isKorean ? "개인정보 처리방침" : "Privacy Policy",
     description: isKorean
@@ -15,8 +15,7 @@ export async function generateMetadata(): Promise<Metadata> {
 }
 
 export default async function PrivacyPage() {
-  const country = (await headers()).get("x-vercel-ip-country");
-  const isKorean = country === "KR";
+  const isKorean = isKoreanRequest(await headers());
 
   return (
     <div className="min-h-screen bg-white">
