@@ -286,7 +286,7 @@
     "acronym": "AACL",
     "field": "NLP",
     "sub_field": "Natural Language Processing",
-    "dblp_key": "conf/aacl",
+    "dblp_key": "conf/ijcnlp",
     "website_url": "https://2026.aaclnet.org/"
   },
   {
@@ -1626,7 +1626,7 @@
     "acronym": "DISC",
     "field": "Theory",
     "sub_field": "Distributed Computing",
-    "dblp_key": "conf/disc",
+    "dblp_key": "conf/wdag",
     "website_url": "https://www.disc-conference.org/wp/disc2026/"
   },
   {
@@ -1686,7 +1686,7 @@
     "acronym": "IPDPS",
     "field": "Architecture",
     "sub_field": "Parallel & Distributed Processing",
-    "dblp_key": "conf/ipdps",
+    "dblp_key": "conf/ipps",
     "website_url": "https://www.ipdps.org/"
   },
   {
@@ -1696,7 +1696,7 @@
     "acronym": "LCTES",
     "field": "PL",
     "sub_field": "Embedded Compilers",
-    "dblp_key": "conf/lctes",
+    "dblp_key": "conf/lctrts",
     "website_url": "https://pldi26.sigplan.org/home/LCTES-2026"
   },
   {
@@ -1806,7 +1806,7 @@
     "acronym": "CSEET",
     "field": "SE",
     "sub_field": "SE Education",
-    "dblp_key": "conf/cseet",
+    "dblp_key": "conf/csee",
     "website_url": "https://easychair.org/cfp/cseet2027"
   },
   {
