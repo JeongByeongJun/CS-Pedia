@@ -1,6 +1,7 @@
 import type { MetadataRoute } from "next";
 import { getConferences } from "@/infrastructure/container";
 import { SITE, BEST_PAPER_MIN_INDEXABLE } from "@/shared/constants/site";
+import { GUIDES } from "@/shared/constants/guides";
 
 export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
   const conferences = await getConferences();
@@ -44,6 +45,18 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
       changeFrequency: "daily",
       priority: 0.8,
     },
+    {
+      url: `${SITE.url}/guides`,
+      lastModified: new Date(),
+      changeFrequency: "weekly",
+      priority: 0.7,
+    },
+    ...GUIDES.map((g) => ({
+      url: `${SITE.url}/guides/${g.slug}`,
+      lastModified: new Date(g.published),
+      changeFrequency: "monthly" as const,
+      priority: 0.7,
+    })),
     {
       url: `${SITE.url}/best-papers`,
       lastModified: new Date(),

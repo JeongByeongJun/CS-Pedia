@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import Link from "next/link";
 import dynamic from "next/dynamic";
 import {
   getAllAcceptanceRates,
@@ -121,7 +122,10 @@ export default async function TrendsPage() {
           CS 학회 채택률 및 키워드 트렌드
         </h1>
         <p className="text-sm text-zinc-500 mb-6">
-          209개 주요 CS 학회의 acceptance rate, 논문 수, 연구 키워드 흐름을 비교하세요.
+          209개 주요 CS 학회의 acceptance rate, 논문 수, 연구 키워드 흐름을 비교하세요.{" "}
+          <Link href="/guides/cs-keyword-trends-2025" className="text-indigo-600 hover:underline">
+            2020–2025 키워드 트렌드 리포트 읽기 →
+          </Link>
         </p>
 
         <TrendsTabs
