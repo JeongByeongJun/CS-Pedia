@@ -38,6 +38,8 @@ export interface CalendarEntry {
   editionYear: number;
   abstractDate: string | null; // YYYY-MM-DD, local to timezone
   paperDate: string; // YYYY-MM-DD, local to timezone
+  /** Day the entry sits on in the calendar (paperDate shifted to the next edition when expected). */
+  placeDate: string;
   timezone: string | null;
   /** confirmed: official date ahead · closed: official date passed this month · expected: previous edition's date */
   status: "confirmed" | "closed" | "expected";
@@ -140,6 +142,7 @@ export function buildDeadlineCalendar(
         editionYear,
         abstractDate,
         paperDate,
+        placeDate,
         timezone: r.timezone,
         status,
         kiise: kiiseBySlug.get(conf.slug) ?? null,
@@ -152,24 +155,4 @@ export function buildDeadlineCalendar(
     m.entries.sort((a, b) => a.paperDate.slice(5).localeCompare(b.paperDate.slice(5)) || a.acronym.localeCompare(b.acronym));
   }
   return months;
-}
-
-export interface MonthSummary {
-  total: number;
-  confirmed: number;
-  fields: Array<{ field: string; count: number }>;
-  topTier: string[];
-}
-
-export function summarizeMonth(m: CalendarMonth): MonthSummary {
-  const fieldCounts = new Map<string, number>();
-  for (const e of m.entries) fieldCounts.set(e.field, (fieldCounts.get(e.field) ?? 0) + 1);
-  return {
-    total: m.entries.length,
-    confirmed: m.entries.filter((e) => e.status !== "expected").length,
-    fields: [...fieldCounts]
-      .map(([field, count]) => ({ field, count }))
-      .sort((a, b) => b.count - a.count || a.field.localeCompare(b.field)),
-    topTier: [...new Set(m.entries.filter((e) => e.kiise === "최우수").map((e) => e.acronym))],
-  };
 }

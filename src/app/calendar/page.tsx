@@ -1,17 +1,14 @@
 import type { Metadata } from "next";
-import Link from "next/link";
 import { SiteHeader } from "@/presentation/components/layout/site-header";
 import { SiteFooter } from "@/presentation/components/layout/site-footer";
-import { FieldBadge } from "@/presentation/components/conferences/field-badge";
+import { DeadlineCalendar } from "@/presentation/components/calendar/deadline-calendar";
 import { LocaleText } from "@/presentation/components/ui/locale-text";
 import conferences from "@/infrastructure/seed/conferences.json";
 import deadlines from "@/infrastructure/seed/deadlines.json";
 import ratings from "@/infrastructure/seed/institution-ratings.json";
 import {
   buildDeadlineCalendar,
-  summarizeMonth,
   type CalendarDeadlineRow,
-  type CalendarEntry,
   type CalendarMonth,
 } from "@/shared/utils/deadline-calendar";
 
@@ -82,7 +79,6 @@ function todayKst(): string {
   return new Date(Date.now() + 9 * 3600 * 1000).toISOString().slice(0, 10);
 }
 
-const mmdd = (d: string) => `${d.slice(5, 7)}.${d.slice(8, 10)}`;
 
 function monthLabel(m: CalendarMonth) {
   return { ko: `${m.year}년 ${m.month}월`, en: `${MONTHS_EN[m.month - 1]} ${m.year}` };
@@ -91,8 +87,11 @@ function monthLabel(m: CalendarMonth) {
 export default function CalendarPage() {
   const today = todayKst();
   const kiise = new Map<string, string>();
+  const ratedBy: Record<string, string[]> = {};
   for (const r of ratings as Array<{ conference_slug: string; institution: string; tier: string | null }>) {
-    if (r.institution === "KIISE" && r.tier) kiise.set(r.conference_slug, r.tier);
+    if (!r.tier) continue;
+    if (r.institution === "KIISE") kiise.set(r.conference_slug, r.tier);
+    (ratedBy[r.conference_slug] ??= []).push(r.institution);
   }
   const months = buildDeadlineCalendar(conferences, deadlines as CalendarDeadlineRow[], kiise, today);
   const total = months.reduce((n, m) => n + m.entries.length, 0);
@@ -115,7 +114,7 @@ export default function CalendarPage() {
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(faqJsonLd) }} />
       <SiteHeader />
 
-      <main className="max-w-3xl mx-auto px-4 py-8 sm:px-6">
+      <main className="max-w-5xl mx-auto px-4 py-8 sm:px-6">
         <div className="mb-6">
           <div className="text-[11px] tracking-[0.12em] uppercase text-indigo-400 mb-1.5 font-mono font-medium">
             <LocaleText ko="캘린더" en="Calendar" />
@@ -128,35 +127,24 @@ export default function CalendarPage() {
         <div className="bg-white rounded-2xl shadow-sm border border-zinc-200/80 p-6 mb-4 text-sm text-zinc-600 leading-relaxed space-y-3">
           <p>
             <LocaleText
-              ko={`${first.ko}부터 ${last.ko}까지 마감하는 논문 데드라인 ${total}건을 월별로 모았습니다. 이 중 ${confirmed}건은 공식 CFP로 확정된 일정이고, 나머지는 다음 회차가 아직 발표되지 않아 지난 회차 마감일을 기준으로 표시한 예상 일정입니다.`}
-              en={`${total} paper deadlines from ${first.en} to ${last.en}, grouped by month. ${confirmed} are confirmed by an official call for papers; the rest are expected dates based on the previous edition, because the next call has not been published yet.`}
+              ko={`${first.ko}부터 ${last.ko}까지 마감하는 논문 데드라인 ${total}건을 달력으로 정리했습니다. 이 중 ${confirmed}건은 공식 CFP로 확정된 일정이고, 나머지는 다음 회차가 아직 발표되지 않아 지난 회차 마감일을 기준으로 표시한 예상 일정입니다.`}
+              en={`${total} paper deadlines from ${first.en} to ${last.en}, on a calendar. ${confirmed} are confirmed by an official call for papers; the rest are expected dates based on the previous edition, because the next call has not been published yet.`}
             />
           </p>
           <p>
             <LocaleText
-              ko="날짜는 각 학회가 공지한 시간대 기준입니다. 학회 이름을 누르면 한국 시간 환산, 채택률, 기관별 등급을 볼 수 있습니다."
-              en="Dates are in each conference's announced time zone. Open a conference for the local-time conversion, acceptance rates, and rankings."
+              ko="학회명 검색과 분야·기관 필터로 원하는 학회만 볼 수 있고, 날짜를 누르면 그날 마감하는 학회 목록이 나옵니다. 날짜는 각 학회가 공지한 시간대 기준이며, 학회 이름을 누르면 한국 시간 환산, 채택률, 기관별 등급을 볼 수 있습니다."
+              en="Search by name or filter by field and ranking source; click a day to list its deadlines. Dates are in each conference's announced time zone. Open a conference for the local-time conversion, acceptance rates, and rankings."
             />
           </p>
         </div>
 
-        <nav className="flex flex-wrap gap-1.5 mb-8" aria-label="months">
-          {months.map((m) => (
-            <a
-              key={m.key}
-              href={`#m-${m.key}`}
-              className="text-xs px-2.5 py-1 rounded-md border border-zinc-200 text-zinc-600 hover:bg-zinc-50 tabular-nums"
-            >
-              <LocaleText ko={`${m.month}월`} en={MONTHS_EN[m.month - 1].slice(0, 3)} /> {m.entries.length}
-            </a>
-          ))}
-        </nav>
-
-        <div className="space-y-10">
-          {months.map((m) => (
-            <MonthSection key={m.key} month={m} />
-          ))}
-        </div>
+        <DeadlineCalendar
+          months={months.map(({ key, year, month }) => ({ key, year, month }))}
+          entries={months.flatMap((m) => m.entries)}
+          ratedBy={ratedBy}
+          today={today}
+        />
 
         <section className="mt-12">
           <h2 className="text-lg font-bold text-zinc-900 mb-4">
@@ -179,101 +167,5 @@ export default function CalendarPage() {
         <SiteFooter />
       </main>
     </div>
-  );
-}
-
-function MonthSection({ month }: { month: CalendarMonth }) {
-  const label = monthLabel(month);
-  const s = summarizeMonth(month);
-  const fieldLine = s.fields.map((f) => `${f.field} ${f.count}`).join(" · ");
-
-  return (
-    <section id={`m-${month.key}`} className="scroll-mt-20">
-      <h2 className="text-lg font-bold text-zinc-900">
-        <LocaleText ko={label.ko} en={label.en} />
-      </h2>
-
-      {s.total === 0 ? (
-        <p className="mt-2 text-sm text-zinc-400">
-          <LocaleText ko="등록된 마감이 없습니다." en="No deadlines listed." />
-        </p>
-      ) : (
-        <>
-          <dl className="mt-2 mb-3 grid grid-cols-[auto_1fr] gap-x-3 gap-y-1 text-xs">
-            <dt className="text-zinc-400"><LocaleText ko="마감" en="Deadlines" /></dt>
-            <dd className="text-zinc-600">
-              <LocaleText
-                ko={`${s.total}건 (확정 ${s.confirmed} · 예상 ${s.total - s.confirmed})`}
-                en={`${s.total} (${s.confirmed} confirmed · ${s.total - s.confirmed} expected)`}
-              />
-            </dd>
-            <dt className="text-zinc-400"><LocaleText ko="분야" en="Fields" /></dt>
-            <dd className="text-zinc-600">{fieldLine}</dd>
-            {s.topTier.length > 0 && (
-              <>
-                <dt className="text-zinc-400"><LocaleText ko="KIISE 최우수" en="KIISE top tier" /></dt>
-                <dd className="text-zinc-600">{s.topTier.join(", ")}</dd>
-              </>
-            )}
-          </dl>
-
-          <ul className="divide-y divide-zinc-100 border-y border-zinc-100">
-            {month.entries.map((e) => (
-              <EntryRow key={`${e.slug}-${e.year}-${e.cycle ?? "main"}`} e={e} />
-            ))}
-          </ul>
-        </>
-      )}
-    </section>
-  );
-}
-
-function EntryRow({ e }: { e: CalendarEntry }) {
-  const expected = e.status === "expected";
-  const closed = e.status === "closed";
-  return (
-    <li className="py-2.5 flex items-start gap-3 text-sm">
-      <span className={`w-12 shrink-0 tabular-nums font-mono text-xs pt-0.5 ${expected || closed ? "text-zinc-400" : "text-zinc-800 font-semibold"}`}>
-        {mmdd(e.paperDate)}
-      </span>
-      <div className="min-w-0 flex-1">
-        <div className="flex flex-wrap items-center gap-1.5">
-          <Link href={`/conferences/${e.slug}`} className="font-semibold text-zinc-900 hover:text-indigo-600">
-            {e.acronym} {e.editionYear}
-          </Link>
-          {e.cycle && !/^\d{4}-\d{2}$/.test(e.cycle) && <span className="text-xs text-zinc-400">{e.cycle}</span>}
-          <FieldBadge field={e.field} />
-          {e.kiise && (
-            <span className="text-[11px] px-1.5 py-0.5 rounded border border-zinc-200 text-zinc-500">
-              KIISE {e.kiise}
-            </span>
-          )}
-          <span
-            className={`text-[11px] px-1.5 py-0.5 rounded ${expected || closed ? "bg-zinc-100 text-zinc-500" : "bg-indigo-50 text-indigo-600"}`}
-          >
-            {expected ? (
-              <LocaleText ko="예상" en="Expected" />
-            ) : closed ? (
-              <LocaleText ko="마감" en="Closed" />
-            ) : (
-              <LocaleText ko="확정" en="Confirmed" />
-            )}
-          </span>
-        </div>
-        <div className="mt-0.5 text-xs text-zinc-500">
-          {expected ? (
-            <LocaleText
-              ko={`${e.year} 회차 마감 ${e.paperDate.replace(/-/g, ".")}${e.timezone ? ` ${e.timezone}` : ""} · ${e.editionYear} 일정 미발표`}
-              en={`${e.year} deadline was ${e.paperDate}${e.timezone ? ` ${e.timezone}` : ""} · ${e.editionYear} not announced`}
-            />
-          ) : (
-            <LocaleText
-              ko={`${e.abstractDate ? `초록 ${e.abstractDate.replace(/-/g, ".")} · ` : ""}논문 ${e.paperDate.replace(/-/g, ".")}${e.timezone ? ` ${e.timezone}` : ""}`}
-              en={`${e.abstractDate ? `Abstract ${e.abstractDate} · ` : ""}Paper ${e.paperDate}${e.timezone ? ` ${e.timezone}` : ""}`}
-            />
-          )}
-        </div>
-      </div>
-    </li>
   );
 }

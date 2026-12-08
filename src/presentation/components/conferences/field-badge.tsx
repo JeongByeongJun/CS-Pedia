@@ -1,4 +1,4 @@
-const FIELD_COLORS: Record<string, string> = {
+export const FIELD_COLORS: Record<string, string> = {
   "AI/ML": "bg-violet-100 text-violet-700 border-violet-200",
   NLP: "bg-blue-100 text-blue-700 border-blue-200",
   CV: "bg-emerald-100 text-emerald-700 border-emerald-200",

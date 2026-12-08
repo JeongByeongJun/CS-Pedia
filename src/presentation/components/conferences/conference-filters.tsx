@@ -7,10 +7,11 @@ import { useLocale } from "@/presentation/hooks/use-locale";
 interface ConferenceFiltersProps {
   selectedField: string;
   selectedInstitution: string;
-  selectedSort: string;
+  /** Omit both sort props to hide the sort tabs (e.g. on the calendar). */
+  selectedSort?: string;
   onFieldChange: (field: string) => void;
   onInstitutionChange: (institution: string) => void;
-  onSortChange: (sort: string) => void;
+  onSortChange?: (sort: string) => void;
 }
 
 export function ConferenceFilters({
@@ -82,6 +83,7 @@ export function ConferenceFilters({
       </div>
 
       {/* 정렬 */}
+      {onSortChange && (
       <div className="flex gap-0.5 bg-zinc-100 rounded-lg p-0.5 w-fit">
         {sortOptions.map((tab) => (
           <button
@@ -97,6 +99,7 @@ export function ConferenceFilters({
           </button>
         ))}
       </div>
+      )}
     </div>
   );
 }
