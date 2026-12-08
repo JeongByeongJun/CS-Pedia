@@ -8,6 +8,13 @@ export interface Column {
 
 export const COLUMNS: Column[] = [
   {
+    slug: "acl-rolling-review",
+    title: "ACL Rolling Review(ARR) 정리: 투고 순서, 재제출, 2026년 새 리뷰 정책",
+    description:
+      "ACL·EMNLP·NAACL이 함께 쓰는 ACL Rolling Review가 어떤 순서로 진행되는지, 회차와 학회가 어떻게 이어지는지, 재제출 규칙과 2026년 10월부터 적용된 Sustainable Reviewing Policy(서비스 기여자 지정, 추첨제)까지 정리했습니다.",
+    published: "2026-12-15",
+  },
+  {
     slug: "conference-submission-timeline",
     title: "학회 투고는 어떤 순서로 진행될까: CFP부터 발표까지 단계별 정리",
     description:
