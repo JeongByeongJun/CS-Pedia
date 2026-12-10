@@ -1,5 +1,114 @@
 [
   {
+    "conference_slug": "neurips",
+    "year": 2026,
+    "paper_title": "Geometry-Aware Similarity Metrics for Neural Representations on Riemannian and Statistical Manifolds",
+    "authors": "N. Alex Cayco-Gajic, Arthur Pellegrino",
+    "award_type": "best_paper",
+    "tags": [
+      "Representation Analysis",
+      "Neural Networks"
+    ],
+    "paper_url": "https://openreview.net/forum?id=evbVz4WWXN"
+  },
+  {
+    "conference_slug": "neurips",
+    "year": 2026,
+    "paper_title": "Nemotron-Cascade: Scaling Cascaded Reinforcement Learning for General-Purpose Reasoning Models",
+    "authors": "Boxin Wang, Chankyu Lee, Nayeon Lee, Sheng-Chieh Lin, Wenliang Dai, Yang Chen, Yangyi Chen, Zhuolin Yang, Zihan Liu, Mohammad Shoeybi, Bryan Catanzaro, Wei Ping",
+    "award_type": "best_paper",
+    "tags": [
+      "LLM",
+      "Reinforcement Learning",
+      "Reasoning"
+    ],
+    "paper_url": "https://openreview.net/forum?id=96v36aMNTx"
+  },
+  {
+    "conference_slug": "neurips",
+    "year": 2026,
+    "paper_title": "Scale-Sensitive Shattering: Learnability and Evaluability at Optimal Scale",
+    "authors": "Shashaank Aiyer, Yishay Mansour, Shay Moran, Han Shao, Tom Waknine",
+    "award_type": "best_paper",
+    "tags": [
+      "Learning Theory"
+    ],
+    "paper_url": "https://openreview.net/forum?id=qoanAQUemS"
+  },
+  {
+    "conference_slug": "neurips",
+    "year": 2026,
+    "paper_title": "Targeted Review for AI-Assisted Biodiversity Surveys: Active Continuous-Score Occupancy Modeling",
+    "authors": "Timm Haucke, Lauren Harrell, Justin Kay, Mary K. Clapp, Sara Beery",
+    "award_type": "best_paper",
+    "tags": [
+      "Active Learning",
+      "Sustainability"
+    ],
+    "paper_url": "https://openreview.net/forum?id=5ZEdikiayy"
+  },
+  {
+    "conference_slug": "neurips",
+    "year": 2026,
+    "paper_title": "MOVEBENCH: A Benchmark for Global-Scale Wildlife Movement Forecasting",
+    "authors": "Justin Kay, Shir Bar, Ellen O. Aikens, Martin Becker, Francesca Cagnacci, Juliet Cohen, Scott W. Forrest, Jessica Kendall-Bar, Madeleine Lucas, Macon Overcast, Meredith S. Palmer, Will Rogers, Nicholas J. Russo, Christian Rutz, Larissa T. Beumer, Michael B. Brown, Ying-Chi Chan, Sarah C. Davidson, Diego Ellis Soto, Anne G. Hertel, Roland Kays, Benjamin Koger, Guram Mikaberidze, Thomas Mueller, Ruth Oliver, Thorsten Papenbrock, Robert Patchett, Jared A. Stabach, Dane Taylor, Scott W. Yanco, Sara Beery",
+    "award_type": "best_paper",
+    "tags": [
+      "Benchmark",
+      "Time Series"
+    ],
+    "paper_url": "https://openreview.net/forum?id=6ss3Wyzv27"
+  },
+  {
+    "conference_slug": "neurips",
+    "year": 2026,
+    "paper_title": "Prediction Under Imperfect Compression: A Theory of Approximate MDL",
+    "authors": "Qian Li, Xinyu Mao, Shang-Hua Teng, Guangxu Yang",
+    "award_type": "best_paper_runner_up",
+    "tags": [
+      "Learning Theory",
+      "Information Theory"
+    ],
+    "paper_url": "https://openreview.net/forum?id=id5F8lsOvb"
+  },
+  {
+    "conference_slug": "neurips",
+    "year": 2026,
+    "paper_title": "Uniform-in-Time Weak Propagation of Chaos in Shallow Neural Networks",
+    "authors": "Margalit Glasgow, Joan Bruna",
+    "award_type": "best_paper_runner_up",
+    "tags": [
+      "Learning Theory",
+      "Neural Networks"
+    ],
+    "paper_url": "https://openreview.net/forum?id=Aupfb8A52K"
+  },
+  {
+    "conference_slug": "neurips",
+    "year": 2026,
+    "paper_title": "Are Evaluation Outcomes Artifacts of Design Choices? Evidence from 1,134 Counterfactual Resume Screening Studies",
+    "authors": "Nicole Meister, Hannah Cha, Mohammed Alsobay, Alexandra Chouldechova, Alex Dow, Hanna Wallach, Jennifer Wortman Vaughan, Carlos Guestrin, Tatsunori Hashimoto, Solon Barocas",
+    "award_type": "best_paper_runner_up",
+    "tags": [
+      "LLM Evaluation",
+      "Fairness"
+    ],
+    "paper_url": "https://openreview.net/forum?id=sy5IWI4jWC"
+  },
+  {
+    "conference_slug": "neurips",
+    "year": 2026,
+    "paper_title": "HABIT: Human-Aware Behavior and Interaction Training Dataset for Robot Manipulation",
+    "authors": "Jaehwi Song, Suchae Jeong, Byeongguk Jeon, Sungdong Kim, Hyungmok Son, Kimin Lee",
+    "award_type": "best_paper_runner_up",
+    "tags": [
+      "Robot Manipulation",
+      "Datasets",
+      "Human-Robot Interaction"
+    ],
+    "paper_url": "https://openreview.net/forum?id=2MmzwEyeO2"
+  },
+  {
     "conference_slug": "3dv",
     "year": 2021,
     "paper_title": "DPFM: Deep Partial Functional Maps",
